@@ -12,7 +12,7 @@ const loginService = async (email, password) => {
 
   try {
 
-    const isUser = await userModel.findOne({ email, provider: 'LOCAL' });
+    const isUser = await userModel.findOne({ email });
     if (!isUser || !isUser.password) {
       throw new ApiError(400, 'Email or password not correct!');
 
@@ -223,7 +223,7 @@ const forgotPasswordService = async (email) => {
 
   try {
 
-    const user = await userModel.findOne({ email, provider: 'LOCAL' });
+    const user = await userModel.findOne({ email });
     if (!user) throw new ApiError(404, 'Người dùng không tồn tại');
     const isTokenInRedis = await redis.get(`forgot_password:${user._id}`);
     if (isTokenInRedis) throw new ApiError(400, 'Đã gửi email quên mật khẩu, vui lòng chờ!');
@@ -273,7 +273,7 @@ const verificationForgotPasswordService = async (token = '') => {
   try {
     if (!token) throw new ApiError(400, 'Token không hợp lệ');
     const decoded = decodedJWT(token, 'forgot_password');
-    const user = await userModel.findOne({ _id: decoded.userId, provider: 'LOCAL' });
+    const user = await userModel.findById(decoded.userId);
     if (!user) throw new ApiError(400, 'Người dùng không tồn tại');
     const isTokenInRedis = await redis.get(`forgot_password:${user._id}`);
     if (!isTokenInRedis) throw new ApiError(400, 'Token không tồn tại hoặc đã hết hạn');
@@ -295,7 +295,7 @@ const changePasswordService = async (email = '', oldPassword = '', newPassword =
 
   try {
     
-    const isUser = await userModel.findOne({ email, provider: 'LOCAL' });
+    const isUser = await userModel.findOne({ email });
     if (!isUser || !isUser.password) throw new ApiError(400, 'Người dùng không tồn tại');
     const isPassword = await bcrypt.compare(oldPassword, isUser.password);
 
@@ -336,7 +336,7 @@ const resetPasswordService = async (token = '', newPassword = '') => {
     const decoded = decodedJWT(token, 'forgot_password');
     const user = await userModel.findById(decoded.userId);
 
-    if (!user || user.provider !== 'LOCAL') {
+    if (!user) {
       throw new ApiError(400, 'Người dùng không tồn tại');
     }
 
