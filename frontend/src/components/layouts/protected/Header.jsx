@@ -13,7 +13,7 @@ const Header = () => {
         <div className="navbar-container">
           <div className="flex items-center gap-8 lg:gap-10">
             <Link to="/" className="shrink-0" onClick={closeMenu}>
-              <span className="text-xl font-extrabold tracking-tight text-rent-primary lg:text-2xl">
+              <span className="font-extrabold tracking-tight text-rent-primary lg:text-xl">
                 RENT HOUSE
               </span> 
             </Link>
