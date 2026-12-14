@@ -46,14 +46,14 @@ const FAQ = () => {
   };
 
   return (
-    <section className="bg-rent-surface py-12 sm:py-14 lg:py-16">
+    <section className="bg-rent-surface pt-0 pb-2 sm:pt-0 sm:pb-3">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 text-center sm:mb-12">
+        <div className="mb-6 text-center sm:mb-8">
           <h2 className="text-2xl font-bold text-rent-text sm:text-3xl">
             Câu hỏi thường gặp (F.A.Q)
           </h2>
         </div>
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-7xl">
           {questions.map((item, index) => (
             <div key={index} className="border-b border-rent-border">
               <button

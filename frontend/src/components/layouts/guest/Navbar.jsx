@@ -12,9 +12,9 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <div className="flex items-center gap-10 lg:gap-12">
+        <div className="flex items-center gap-3 lg:gap-6">
           <Link to="/" className="shrink-0" onClick={closeMenu}>
-            <span className="text-xl font-extrabold tracking-tight text-rent-primary lg:text-2xl">
+            <span className="font-extrabold tracking-tight text-rent-primary lg:text-xl">
               RENT HOUSE
             </span>
           </Link>
@@ -44,8 +44,8 @@ const Navbar = () => {
         <div className="hidden items-center gap-2 md:flex">
           {!isLoggedIn ? (
             <>
-              <Link to="/login" className="navbar-login">Đăng nhập</Link>
               <Link to="/register" className="navbar-register">Đăng ký</Link>
+              <Link to="/login" className="navbar-login">Đăng nhập</Link>
             </>
           ) : (
             <div className="navbar-dropdown">
@@ -111,8 +111,7 @@ const Navbar = () => {
               <button
                 type="button"
                 className="navbar-mobile-close"
-                onClick={closeMenu}
-              >
+                onClick={closeMenu}>
                 <svg xmlns="http://www.w3.org/2000/svg" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m9 18 6-6-6-6" />
                 </svg>

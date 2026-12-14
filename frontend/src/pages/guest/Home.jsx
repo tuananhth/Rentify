@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import FAQ from "../../components/common/FAQ";
 import Benefits from "../../components/common/Benefits";
+import PlatformOverview from "./PlatformOverview";
 
 const Home = () => {
   return (
     <>
       <section className="bg-rent-surface">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-4 py-12 sm:px-6 sm:py-14 md:flex-row md:gap-8 lg:gap-12 lg:px-8 lg:py-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-4 pt-0 pb-6 sm:pt-2 sm:pb-8 md:flex-row md:gap-8 lg:gap-12 lg:px-8 lg:pt-3 lg:pb-10">
           <div className="w-full md:w-1/2">
             <h1 className="text-3xl font-bold leading-snug text-rent-primary md:text-4xl">
               Tìm phòng dễ dàng
@@ -37,21 +38,21 @@ const Home = () => {
                 Cập nhật thông tin phòng trọ liên tục
               </li>
             </ul>
-            <Link to="/rooms" className="mt-6 inline-flex items-center justify-center rounded-md bg-rent-primary 
+            <Link to="/rooms" className="mt-6 inline-flex items-center justify-center rounded-xs bg-rent-primary 
               px-7 py-2.5 text-sm font-semibold text-white transition hover:bg-rent-primary-hover">Khám phá ngay</Link>
           </div>
           <div className="flex w-full items-center justify-center md:w-1/2">
-            <img src="/images/undraw_sweet-home_b054.svg" alt="Tìm kiếm phòng trọ" className="w-full max-w-md lg:max-w-lg"/>
+            <img src="/images/renthouse-hero.png" alt="Tìm kiếm phòng trọ" width="800" height="600"
+              className="w-full max-w-md lg:max-w-lg"/>
           </div>
         </div>
       </section>
-      
       <Benefits />
+      <PlatformOverview />
       <FAQ />
-
-      <section className="bg-rent-surface py-10 sm:py-12">
+      <section className="bg-rent-surface pt-2 pb-6 sm:pt-3 sm:pb-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-sky-950 to-blue-900 px-6 py-6 text-center text-white sm:px-10 sm:py-7">
+          <div className="relative overflow-hidden rounded-md bg-gradient-to-r from-sky-950 to-blue-900 px-6 py-10 text-center text-white sm:px-10 sm:py-12">
             <div className="pointer-events-none absolute -left-5 top-8 size-20 rounded-full bg-white/5" />
             <div className="pointer-events-none absolute right-1/4 top-4 size-3 rounded-full bg-white/10" />
             <div className="pointer-events-none absolute right-12 top-10 size-8 rounded-full bg-white/5" />
@@ -59,7 +60,7 @@ const Home = () => {
             <div className="relative z-10 mx-auto max-w-2xl">
               <h2 className="mb-2 text-xl font-bold sm:text-2xl">Tìm được phòng ưng ý chưa?</h2>
               <p className="mb-4 text-xs leading-relaxed text-blue-100 sm:text-sm">Khám phá hàng trăm phòng phù hợp với nhu cầu và ngân sách của bạn ngay hôm nay!</p>
-              <Link to="/rooms" className="inline-flex items-center justify-center rounded-md bg-sky-500 
+              <Link to="/rooms" className="inline-flex items-center justify-center rounded-xs bg-sky-500 
                 px-7 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-400">Xem thêm</Link>
             </div>
           </div>

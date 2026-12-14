@@ -1,12 +1,14 @@
 import { useState } from "react";
+import googlelogo from '/images/googlelogo.svg';
 import { useNavigate, Link } from "react-router-dom";
 import { useToast } from "../../../hooks/useToast";
 import { useFormik } from "formik";
 import Cookies from "js-cookie";
 import { useInfo } from "../../../hooks/useInfo";
-import { loginApi } from "../../../apis/clients/authApi";
+import { loginApi, oAuthGoogleApi } from "../../../apis/clients/authApi";
 import { loginValidation } from "../../../validations/authValidation";
 import MainContainer from "../../../components/layouts/guest/MainContainer";
+import { GoogleLogin } from "@react-oauth/google";
 
 const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -29,26 +31,20 @@ const Login = () => {
 
         if (res.success) {
           const data = res.data;
-
           Cookies.set("accessToken", data.accessToken);
           Cookies.set("refreshToken", data.refreshToken);
-          Cookies.set(
-            "user",
-            JSON.stringify({
-              name: data.user.userName,
-              email: data.user.email,
-              avatar: data.user.avatar,
-            })
-          );
+          Cookies.set("user", JSON.stringify({
+            name: data.user.userName,
+            email: data.user.email,
+            avatar: data.user.avatar,
+          }));
 
           setInfo(data.user);
-
           if (data.user.role === "admin") {
             navigation("/admin/dashboard");
           } else if (data.user.role) {
             navigation("/");
           }
-
           handleShowToast(res.message, "success");
           formik.resetForm();
         } else {
@@ -56,19 +52,52 @@ const Login = () => {
         }
       } catch (error) {
         console.error(error);
-        handleShowToast(error.response?.data?.message || error.message,"error");
+        handleShowToast(error.message,"error");
       } finally {
         setIsLoading(false);
       }
     },
   });
 
+  const handleSuccess = async (credentialResponse) => {
+    setIsLoading(true);
+    const token = credentialResponse.credential;
+    try {
+      const res = await oAuthGoogleApi(token);
+      if (res.success) {
+        const data = res.data;
+        Cookies.set("accessToken", data.accessToken);
+        Cookies.set("refreshToken", data.refreshToken);
+        Cookies.set("user", JSON.stringify({
+          name: data.user.userName,
+          email: data.user.email,
+          avatar: data.user.avatar,
+        }));
+
+        setInfo(data.user);
+        if (data.user.role === "admin") {
+          navigation("/admin/dashboard");
+        } else {
+          navigation("/");
+        }
+        handleShowToast(res.message, "success");
+      } else {
+        handleShowToast(res.message, "error");
+      }
+    } catch (error) {
+      console.error(error);
+      handleShowToast(error.message, "error");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <MainContainer>
       <div className="flex items-center justify-center bg-rent-surface px-4 py-16">
         <form onSubmit={formik.handleSubmit}
           className="w-full max-w-md">
-          <div className="mb-8 text-center">
+          <div className="mb-6 text-center">
             <h1 className="text-2xl font-bold text-rent-text">
               Đăng Nhập
             </h1>
@@ -77,18 +106,26 @@ const Login = () => {
             </p>
           </div>
 
-          <div className="mt-5">
-            <label
-              htmlFor="email"
-              className="mb-2 block text-sm font-medium text-rent-text">
-              Email
-            </label>
+          <GoogleLogin onSuccess={handleSuccess}
+            onError={() => console.log("Login Failed")}>
+            <button className='btn border-gray-500'>
+              <img src={googlelogo} alt="google logo" className='w-1/10' />
+              <span>Google</span>
+            </button>
+          </GoogleLogin>
 
+          <div className="my-6 flex items-center gap-3">
+            <div className="h-px flex-1 bg-gray-300"></div>
+            <span className="text-sm text-rent-text-secondary">
+              Hoặc
+            </span>
+            <div className="h-px flex-1 bg-gray-300"></div>
+          </div>
+
+          <div className="mt-5">
+            <label htmlFor="email" className="mb-2 block text-sm font-medium text-rent-text">Email</label>
             <input
-              id="email"
-              type="email"
-              name="email"
-              placeholder="mail@site.com"
+              id="email" type="email" name="email" placeholder="mail@site.com"
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               value={formik.values.email}
@@ -104,14 +141,8 @@ const Login = () => {
 
           <div className="mt-5">
             <div className="mb-2 flex items-center justify-between">
-              <label
-                htmlFor="password"
-                className="text-sm font-medium text-rent-text">
-                Mật khẩu
-              </label>
-
-              <Link
-                to="/forgot-password"
+              <label htmlFor="password" className="text-sm font-medium text-rent-text">Mật khẩu</label>
+              <Link to="/forgot-password"
                 className="text-xs text-rent-primary hover:underline">
                 Quên mật khẩu?
               </Link>
@@ -129,12 +160,9 @@ const Login = () => {
                 className="login-input w-full bg-transparent px-3 py-2.5 pr-11 text-sm text-rent-text"
               />
 
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
+              <button type="button" onClick={() => setShowPassword((prev) => !prev)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-rent-text-secondary transition hover:text-rent-text"
-                aria-label={showPassword ? "Ẩn mật khẩu" : "Hiển thị mật khẩu"}
-              >
+                aria-label={showPassword ? "Ẩn mật khẩu" : "Hiển thị mật khẩu"}>
                 {showPassword ? (
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -142,8 +170,7 @@ const Login = () => {
                     viewBox="0 0 24 24"
                     strokeWidth={1.8}
                     stroke="currentColor"
-                    className="size-5"
-                  >
+                    className="size-5">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -157,8 +184,7 @@ const Login = () => {
                     viewBox="0 0 24 24"
                     strokeWidth={1.8}
                     stroke="currentColor"
-                    className="size-5"
-                  >
+                    className="size-5">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -181,17 +207,14 @@ const Login = () => {
             )}
           </div>
 
-          <button
-            type="submit"
-            disabled={isLoading}
+          <button type="submit" disabled={isLoading}
             className="mt-6 w-full rounded-md bg-rent-primary py-2.5 text-sm font-semibold text-white transition hover:bg-rent-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
             {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
           </button>
 
           <div className="mt-6 text-center text-sm text-rent-text-secondary">
             Bạn chưa có tài khoản?
-            <Link
-              to="/register"
+            <Link to="/register"
               className="ml-1 font-semibold text-rent-primary hover:underline">
               Đăng ký ngay
             </Link>

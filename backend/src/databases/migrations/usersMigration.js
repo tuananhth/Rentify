@@ -30,9 +30,10 @@ const usersMigration = {
 
   password: {
     type: String,
-    required: [true, 'Password is required'],
-    min: [8, 'Password must be at least 8 characters long'],
-    max: [50, 'Password must be at most 50 characters long'],
+    required: function() {
+      return this.provider === 'LOCAL' ? true : false;
+    },
+    default: null,
   },
 
   role: {
@@ -69,11 +70,26 @@ const usersMigration = {
     default: null,
   },
 
-  isDelete: {
+  provider: {
+    type: String,
+    enum: ['LOCAL', 'GOOGLE'],
+    default: 'LOCAL',
+  },
+
+  googleId: {
+    type: String,
+    default: null,
+  },
+
+  lastLoginAt: {
     type: Date,
     default: null,
   },
 
+  isDelete: {
+    type: Date,
+    default: null,
+  },
 
 };
 

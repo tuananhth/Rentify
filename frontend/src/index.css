@@ -70,7 +70,7 @@
     justify-content: space-between;
     width: 100%;
     max-width: 1280px;
-    height: 56px;
+    height: 44px;
     margin: 0 auto;
     padding: 0 16px;
   }
@@ -78,7 +78,7 @@
   .navbar-links {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 16px;
   }
 
   .navbar-link {
@@ -169,7 +169,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    border-radius: 6px;
+    border-radius: 2px;
     background-color: var(--color-rent-primary);
     color: var(--color-rent-white);
     font-size: 14px;
@@ -188,7 +188,7 @@
     gap: 8px;
     padding: 8px 12px;
     border: 1px solid var(--color-rent-border);
-    border-radius: 6px;
+    border-radius: 2px;
     color: var(--color-rent-text-secondary);
     font-size: 14px;
     font-weight: 600;
@@ -212,7 +212,7 @@
 
   @media (min-width: 1024px) {
     .navbar-container {
-      height: 68px;
+      height: 60px;
     }
   }
 
@@ -418,5 +418,57 @@
   .login-input {
     @apply border border-rent-border rounded-md outline-none transition
     focus:border-rent-primary focus:ring-1 focus:ring-rent-primary;
+  }
+
+  .platform-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .platform-line-left {
+    stroke: #c5e6df;
+  }
+
+  .platform-line-center {
+    stroke: #d9cce8;
+  }
+
+  .platform-line-right {
+    stroke: #e8d9b7;
+  }
+
+  .platform-flow {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 0.14 0.86;
+    animation: platformFlow 3s linear infinite;
+  }
+
+  .platform-flow-left {
+    stroke: #42b9a5;
+  }
+
+  .platform-flow-center {
+    stroke: #a77bc4;
+    animation-delay: 0.5s;
+  }
+
+  .platform-flow-right {
+    stroke: #d5ad55;
+    animation-delay: 1s;
+  }
+
+  @keyframes platformFlow {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
   }
 }
