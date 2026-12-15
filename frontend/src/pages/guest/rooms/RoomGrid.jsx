@@ -1,6 +1,6 @@
 const FRAME_SLOTS = [1, 2, 3, 4];
 
-const RoomGridFrame = () => {
+const RoomGrid = () => {
   return (
     <div className="flex-1 bg-rent-surface">
       <div className="flex items-center justify-between border-b border-rent-border px-4 py-2.5 text-xs text-rent-text-secondary sm:px-6">
@@ -85,4 +85,4 @@ const RoomGridFrame = () => {
   );
 };
 
-export default RoomGridFrame
+export default RoomGrid;

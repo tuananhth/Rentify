@@ -51,9 +51,8 @@ const Navbar = () => {
             <div className="navbar-dropdown">
               <Link
                 to={info?.role === "admin" ? "/admin/dashboard" : "/profile"}
-                className="flex items-center gap-2.5 text-sm font-medium text-rent-text hover:text-rent-primary"
+                className="flex items-center gap-1.5 text-sm font-medium text-rent-text hover:text-rent-primary"
               >
-                <span>Xin chào, {info?.userName || "bạn"}</span>
                 {info?.avatar ? (
                   <img
                     src={info.avatar}
@@ -67,6 +66,18 @@ const Navbar = () => {
                     </svg>
                   </span>
                 )}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="size-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
               </Link>
               <div className="navbar-dropdown-menu right-0 left-auto">
                 <div className="navbar-dropdown-content">

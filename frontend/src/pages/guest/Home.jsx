@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import FAQ from "../../components/common/FAQ";
-import Benefits from "../../components/common/Benefits";
-import PlatformOverview from "./PlatformOverview";
+import FAQ from "./home/FAQ";
+import Benefits from "./home/Benefits";
+import PlatformOverview from "./home/PlatformOverview";
 
 const Home = () => {
   return (

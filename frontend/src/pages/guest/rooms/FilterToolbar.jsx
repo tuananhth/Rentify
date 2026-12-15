@@ -46,7 +46,7 @@ const FILTER_SELECTS = [
   },
 ];
 
-const RoomFilterToolbar = ({
+const FilterToolbar = ({
   filters,
   onFilterChange,
   onReset,
@@ -152,4 +152,4 @@ const RoomFilterToolbar = ({
   );
 };
 
-export default RoomFilterToolbar
+export default FilterToolbar;

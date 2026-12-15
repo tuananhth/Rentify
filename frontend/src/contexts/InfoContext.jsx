@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState } from 'react';
 import { authUserApi } from '../apis/clients/authApi';
-import Loading from '../components/common/Loading';
+import SplashLoading from '../components/common/SplashLoading';
 import Cookies from 'js-cookie';
 
 const InfoContext = createContext();
@@ -45,7 +45,7 @@ const InfoProvider = ({ children }) => {
   }, []);
 
   if (loading) {
-    return <Loading />;
+    return <SplashLoading />;
   }
 
   return <InfoContext.Provider value={{ info, setInfo }}>{children}</InfoContext.Provider>;

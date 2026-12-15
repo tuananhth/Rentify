@@ -471,4 +471,18 @@
       stroke-dashoffset: 0;
     }
   }
+
+  .animate-splash-progress {
+    animation: splash-progress 1.4s ease-in-out infinite;
+  }
+
+  @keyframes splash-progress {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(200%);
+    }
+  }
 }

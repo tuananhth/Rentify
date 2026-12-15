@@ -1,7 +1,7 @@
 import { useState } from "react";
-import RoomFilterToolbar from "../../components/layouts/guest/RoomFilterToolbar";
-import RoomGridFrame from "../../components/layouts/guest/RoomGridFrame";
-import RoomMapPanel from "../../components/layouts/guest/RoomMapPanel";
+import FilterToolbar from "./rooms/FilterToolbar";
+import RoomGrid from "./rooms/RoomGrid";
+import MapPanel from "./rooms/MapPanel";
 
 const INITIAL_FILTERS = {
   district: "",
@@ -32,14 +32,14 @@ const Rooms = () => {
             showMobileMap ? "hidden lg:flex" : "flex"
           }`}
         >
-          <RoomFilterToolbar
+          <FilterToolbar
             filters={filters}
             onFilterChange={handleFilterChange}
             onReset={handleReset}
             showMobileMap={showMobileMap}
             onToggleMobileMap={() => setShowMobileMap((prev) => !prev)}
           />
-          <RoomGridFrame />
+          <RoomGrid />
         </div>
 
         {/* Cột phải: Bản đồ */}
@@ -63,7 +63,7 @@ const Rooms = () => {
             </div>
           )}
           <div className="h-full min-h-[420px] w-full flex-1">
-            <RoomMapPanel />
+            <MapPanel />
           </div>
         </aside>
       </div>

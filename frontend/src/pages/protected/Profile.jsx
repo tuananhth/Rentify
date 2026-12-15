@@ -10,7 +10,7 @@ const Profile = () => {
         Quản lý thông tin tài khoản của bạn.
       </p>
 
-      <div className="mt-6 rounded-xl border border-gray-200 bg-rent-surface p-6 shadow-sm">
+      <div className="mt-6 rounded-xl border border-gray-200 p-6 shadow-sm">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <p className="text-xs font-medium uppercase text-rent-text-secondary">
