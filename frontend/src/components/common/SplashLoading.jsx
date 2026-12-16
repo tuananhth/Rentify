@@ -15,7 +15,7 @@ const SplashLoading = () => {
       </div>
 
       <p className="mt-3.5 text-center text-sm font-medium text-rent-text-secondary sm:text-base">
-        Giải pháp tìm phòng &amp; không gian sống chất lượng cao
+        Giải pháp tìm không gian sống chất lượng cao
       </p>
     </div>
   );

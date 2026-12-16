@@ -7,7 +7,7 @@ const Home = () => {
   return (
     <>
       <section className="bg-rent-surface">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-4 pt-0 pb-6 sm:pt-2 sm:pb-8 md:flex-row md:gap-8 lg:gap-12 lg:px-8 lg:pt-3 lg:pb-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-4 pt-0 pb-6 sm:pt-2 sm:pb-8 md:flex-row md:gap-8 md:px-6 lg:gap-12 lg:pt-3 lg:pb-10">
           <div className="w-full md:w-1/2">
             <h1 className="text-3xl font-bold leading-snug text-rent-primary md:text-4xl">
               Tìm phòng dễ dàng
@@ -41,17 +41,20 @@ const Home = () => {
             <Link to="/rooms" className="mt-6 inline-flex items-center justify-center rounded-xs bg-rent-primary 
               px-7 py-2.5 text-sm font-semibold text-white transition hover:bg-rent-primary-hover">Khám phá ngay</Link>
           </div>
-          <div className="flex w-full items-center justify-center md:w-1/2">
-            <img src="/images/renthouse-hero.png" alt="Tìm kiếm phòng trọ" width="800" height="600"
-              className="w-full max-w-md lg:max-w-lg"/>
+          <div className="flex w-full items-center justify-center md:w-[55%]">
+            <img
+              src="/images/hero-logo1.png"
+              alt="Tìm kiếm phòng trọ"
+              className="h-auto w-full object-contain"
+            />
           </div>
         </div>
       </section>
       <Benefits />
       <PlatformOverview />
       <FAQ />
-      <section className="bg-rent-surface pt-2 pb-6 sm:pt-3 sm:pb-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-rent-surface pt-0 pb-6 sm:pt-0 sm:pb-8">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div className="relative overflow-hidden rounded-md bg-gradient-to-r from-sky-950 to-blue-900 px-6 py-10 text-center text-white sm:px-10 sm:py-12">
             <div className="pointer-events-none absolute -left-5 top-8 size-20 rounded-full bg-white/5" />
             <div className="pointer-events-none absolute right-1/4 top-4 size-3 rounded-full bg-white/10" />

@@ -19,12 +19,12 @@ const Benefits = () => {
 
   return (
     <section className="pt-0 pb-8 sm:pb-10 lg:pb-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="mb-6 text-center sm:mb-8">
           <h2 className="text-2xl font-bold text-rent-text sm:text-3xl">
             Trải nghiệm tối ưu
           </h2>
-          <div className="mx-auto mt-2 h-1 w-40 rounded-full bg-rent-primary" />
+          <div className="mx-auto mt-1 h-1 w-40 rounded-full bg-rent-primary" />
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-6 lg:gap-8">
@@ -37,10 +37,10 @@ const Benefits = () => {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <h3 className="mt-2 text-lg font-bold text-rent-text">
+              <h3 className="mt-1 text-lg font-bold text-rent-text">
                 {item.title}
               </h3>
-              <p className="mt-0.5 max-w-sm text-sm leading-6 text-rent-text-secondary">
+              <p className="mt-0 max-w-sm text-sm leading-6 text-rent-text-secondary">
                 {item.description}
               </p>
             </div>

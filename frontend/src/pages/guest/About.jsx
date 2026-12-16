@@ -5,7 +5,7 @@ const About = () => {
   return (
     <div className="min-h-screen bg-rent-background">
       <section className="bg-rent-primary">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-6 lg:py-20">
           <div className="text-rent-white">
             <span className="text-sm font-semibold uppercase tracking-wider text-white/80">
               Giới thiệu về RENT
@@ -24,7 +24,7 @@ const About = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-16 md:px-6">
         <div>
           <h2 className="text-3xl font-extrabold text-rent-text">
             Về chúng tôi
@@ -45,7 +45,7 @@ const About = () => {
       </section>
 
       <section className="bg-rent-surface py-16">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 text-center md:px-6">
           <h2 className="text-3xl font-extrabold text-rent-text">
             Sứ mệnh của RENT
           </h2>
