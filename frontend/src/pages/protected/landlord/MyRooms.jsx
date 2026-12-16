@@ -10,7 +10,7 @@ const MyRooms = () => {
         </div>
       </div>
 
-      <div className="mt-6 rounded-xl border border-dashed border-gray-300 bg-rent-surface p-8 text-center text-sm text-rent-text-secondary">
+      <div className="mt-6 rounded-xl border border-dashed border-gray-300 p-8 text-center text-sm text-rent-text-secondary">
         Chưa có phòng trọ nào được đăng.
       </div>
     </section>

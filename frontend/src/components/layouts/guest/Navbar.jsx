@@ -50,7 +50,7 @@ const Navbar = () => {
           ) : (
             <div className="navbar-dropdown">
               <Link
-                to={info?.role === "admin" ? "/admin/dashboard" : "/profile"}
+                to={info?.role === "admin" ? "/admin/dashboard" : "/dashboard"}
                 className="flex items-center gap-1.5 text-sm font-medium text-rent-text hover:text-rent-primary"
               >
                 {info?.avatar ? (
@@ -84,7 +84,7 @@ const Navbar = () => {
                   {info?.role === "admin" ? (
                     <Link to="/admin/dashboard" className="navbar-dropdown-item">Quản trị hệ thống</Link>
                   ) : (
-                    <Link to="/profile" className="navbar-dropdown-item">Hồ sơ cá nhân</Link>
+                    <Link to="/dashboard" className="navbar-dropdown-item">Trang quản lý</Link>
                   )}
                   {isLandlord && (
                     <>
@@ -144,10 +144,10 @@ const Navbar = () => {
                 ) : (
                   <>
                     <Link
-                      to={info?.role === "admin" ? "/admin/dashboard" : "/profile"}
+                      to={info?.role === "admin" ? "/admin/dashboard" : "/dashboard"}
                       onClick={closeMenu}
                     >
-                      {info?.role === "admin" ? "Quản trị hệ thống" : "Hồ sơ cá nhân"}
+                      {info?.role === "admin" ? "Quản trị hệ thống" : "Trang quản lý"}
                     </Link>
                     {isLandlord && (
                       <>

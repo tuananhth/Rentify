@@ -18,7 +18,7 @@ const Benefits = () => {
   ];
 
   return (
-    <section className="pt-0 pb-8 sm:pb-10 lg:pb-16">
+    <section className="pt-0 pb-0">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="mb-6 text-center sm:mb-8">
           <h2 className="text-2xl font-bold text-rent-text sm:text-3xl">
@@ -30,7 +30,7 @@ const Benefits = () => {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-6 lg:gap-8">
           {items.map((item, index) => (
             <div key={index} className="mx-auto flex w-full max-w-md flex-col items-center text-center md:max-w-none">
-              <div className="h-52 w-full overflow-hidden rounded bg-rent-secondary md:h-44 lg:h-56">
+              <div className="h-52 w-full overflow-hidden rounded-md bg-rent-secondary md:h-44 lg:h-56">
                 <img
                   src={item.image}
                   alt={item.title}

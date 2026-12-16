@@ -40,9 +40,9 @@ const updateProfileService = async (userId = '', userName = '', phone = '', avat
   try {
 
     const user = await userModel.findById(userId).select('-password -refreshToken -__v -status -isDelete -createdAt -updatedAt');
-    if (!user) throw new ApiError(404, 'User không tồn tại!');
-    const hasPhone = await userModel.findOne({ phone, _id: { $ne: userId } });
+    const hasPhone = await userModel.findOne({ phone });
     if (hasPhone) throw new ApiError(400, 'Số điện thoại đã tồn tại!');
+    if (!user) throw new ApiError(404, 'User không tồn tại!');
     user.userName = userName || user.userName;
     user.phone = phone || user.phone;
     user.avatar = avatar || user.avatar;

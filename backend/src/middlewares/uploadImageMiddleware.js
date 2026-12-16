@@ -7,11 +7,11 @@ const storage = new CloudinaryStorage({
   params: {
     allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
     transformation: [{ quality: 'auto', fetch_format: 'auto' }],
-    upload_preset: 'rent',
+    folder: 'rent',
   },
 });
 
 const uploadImage = multer({ storage });
 
 export default uploadImage;
-// 
+//

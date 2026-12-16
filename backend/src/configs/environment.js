@@ -3,7 +3,7 @@ dotenv.config();
 
 const env = {
   // mongodb
-  MONGOOSE_URL: process.env.MONGOOSE_URL,
+  MONGODB_URI: process.env.MONGODB_URI,
   // system
   PORT: process.env.PORT,
   CORS_ORIGIN: process.env.CORS_ORIGIN,

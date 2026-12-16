@@ -7,14 +7,14 @@ const Home = () => {
   return (
     <>
       <section className="bg-rent-surface">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-4 pt-0 pb-6 sm:pt-2 sm:pb-8 md:flex-row md:gap-8 md:px-6 lg:gap-12 lg:pt-3 lg:pb-10">
+        <div className="mx-auto flex max-w-7xl flex-col-reverse items-center justify-between gap-6 px-4 pt-0 pb-6 sm:pt-2 sm:pb-8 md:flex-row md:gap-8 md:px-6 lg:gap-12 lg:pt-3 lg:pb-10">
           <div className="w-full md:w-1/2">
-            <h1 className="text-3xl font-bold leading-snug text-rent-primary md:text-4xl">
+            <h1 className="text-center text-3xl font-bold leading-snug text-rent-primary md:text-left md:text-4xl">
               Tìm phòng dễ dàng
               <br />
               Kết nối nhanh chóng
             </h1>
-            <p className="mt-4 max-w-lg text-sm leading-6 text-rent-text-secondary md:text-base">
+            <p className="mx-auto mt-4 max-w-lg text-center text-sm leading-6 text-rent-text-secondary md:mx-0 md:text-left md:text-base">
               Nền tảng hỗ trợ tìm kiếm và kết nối phòng trọ nhanh chóng. Khám phá
               những không gian phù hợp với nhu cầu và ngân sách của bạn.
             </p>
@@ -38,8 +38,8 @@ const Home = () => {
                 Cập nhật thông tin phòng trọ liên tục
               </li>
             </ul>
-            <Link to="/rooms" className="mt-6 inline-flex items-center justify-center rounded-xs bg-rent-primary 
-              px-7 py-2.5 text-sm font-semibold text-white transition hover:bg-rent-primary-hover">Khám phá ngay</Link>
+            <Link to="/rooms" className="mt-6 flex w-full items-center justify-center rounded-xs bg-rent-primary 
+              px-7 py-2.5 text-sm font-semibold text-white transition hover:bg-rent-primary-hover md:inline-flex md:w-auto">Khám phá ngay</Link>
           </div>
           <div className="flex w-full items-center justify-center md:w-[55%]">
             <img

@@ -20,6 +20,7 @@ import AdminRooms from "../pages/private/Rooms";
 import Reports from "../pages/private/Reports";
 import ForgotPassword from "../pages/guest/auth/ForgotPassword";
 import Rooms from "../pages/guest/Rooms";
+import Dashboard from "../pages/protected/Dashboard";
 import Profile from "../pages/protected/Profile";
 import Favorites from "../pages/protected/Favorites";
 import Bookings from "../pages/protected/Bookings";
@@ -78,34 +79,38 @@ const router = createBrowserRouter([
         element: <ProtectedLayout />,
         children: [
           {
-            path: "/profile",
-            element: <Profile />,
-          },
-          {
-            path: "/favorites",
-            element: <Favorites />,
-          },
-          {
-            path: "/bookings",
-            element: <Bookings />,
-          },
-          {
-            path: "/chat",
-            element: <Chat />,
-          },
-          {
-            path: "/notifications",
-            element: <Notifications />,
-          },
-          {
-            path: "/landlord/rooms",
-            element: <MyRooms />,
-          },
-          {
-            path: "/landlord/bookings",
-            element: <LandlordBookings />,
+            path: "/dashboard",
+            element: <Dashboard />,
           },
         ],
+      },
+      {
+        path: "/profile",
+        element: <Profile />,
+      },
+      {
+        path: "/favorites",
+        element: <Favorites />,
+      },
+      {
+        path: "/bookings",
+        element: <Bookings />,
+      },
+      {
+        path: "/chat",
+        element: <Chat />,
+      },
+      {
+        path: "/notifications",
+        element: <Notifications />,
+      },
+      {
+        path: "/landlord/rooms",
+        element: <MyRooms />,
+      },
+      {
+        path: "/landlord/bookings",
+        element: <LandlordBookings />,
       },
     ],
   },

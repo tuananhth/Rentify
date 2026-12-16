@@ -6,7 +6,7 @@ const LandlordBookings = () => {
         Xem và xử lý các yêu cầu từ người thuê phòng.
       </p>
 
-      <div className="mt-6 rounded-xl border border-dashed border-gray-300 bg-rent-surface p-8 text-center text-sm text-rent-text-secondary">
+      <div className="mt-6 rounded-xl border border-dashed border-gray-300 p-8 text-center text-sm text-rent-text-secondary">
         Chưa có yêu cầu đặt phòng nào.
       </div>
     </section>

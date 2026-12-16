@@ -5,7 +5,7 @@ import env from './environment.js'
 const connect = async () => {
   try {
 
-    await mongoose.connect(env.MONGOOSE_URL);
+    await mongoose.connect(env.MONGODB_URI);
     console.log('connect successfully');
 
   } catch (error) {
