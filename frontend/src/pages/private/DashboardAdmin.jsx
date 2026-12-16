@@ -6,7 +6,7 @@ import {
   HomeOutlined,
   FlagOutlined,
 } from "@ant-design/icons";
-import { adminDashboardApi } from "../../apis/clients/adminApi";
+import { adminDashboardApi } from "../../apis/admin/dashboardApi";
 
 const { Title, Paragraph } = Typography;
 
