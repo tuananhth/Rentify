@@ -1,5 +1,4 @@
 import { useState } from "react";
-import googlelogo from '/images/googlelogo.svg';
 import { useNavigate, Link } from "react-router-dom";
 import { useToast } from "../../../hooks/useToast";
 import { useFormik } from "formik";
@@ -12,6 +11,7 @@ import { GoogleLogin } from "@react-oauth/google";
 
 const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const navigation = useNavigate();
   const { handleShowToast } = useToast();
@@ -60,6 +60,7 @@ const Login = () => {
   });
 
   const handleSuccess = async (credentialResponse) => {
+    setIsGoogleLoading(true);
     setIsLoading(true);
     const token = credentialResponse.credential;
     try {
@@ -89,6 +90,7 @@ const Login = () => {
       handleShowToast(error.message, "error");
     } finally {
       setIsLoading(false);
+      setIsGoogleLoading(false);
     }
   };
 
@@ -106,13 +108,20 @@ const Login = () => {
             </p>
           </div>
 
-          <GoogleLogin onSuccess={handleSuccess}
-            onError={() => console.log("Login Failed")}>
-            <button className='btn border-gray-500'>
-              <img src={googlelogo} alt="google logo" className='w-1/10' />
-              <span>Google</span>
+          {isGoogleLoading ? (
+            <button
+              type="button"
+              disabled
+              className="w-full rounded-md bg-gray-100 py-2.5 text-sm font-medium text-gray-500 cursor-not-allowed"
+            >
+              Đang tiếp tục với Google...
             </button>
-          </GoogleLogin>
+          ) : (
+            <GoogleLogin
+              onSuccess={handleSuccess}
+              onError={() => console.log("Login Failed")}
+            />
+          )}
 
           <div className="my-6 flex items-center gap-3">
             <div className="h-px flex-1 bg-gray-300"></div>
