@@ -3,7 +3,7 @@ import "leaflet/dist/leaflet.css";
 
 const DEFAULT_CENTER = [16.0544, 108.2022]; // Đà Nẵng mặc định
 
-const RoomMapPanel = () => {
+const MapPanel = () => {
   return (
     <div className="relative isolate h-full w-full bg-rent-background">
       {/* Thanh thông tin nổi trên bản đồ */}
@@ -33,4 +33,4 @@ const RoomMapPanel = () => {
   );
 };
 
-export default RoomMapPanel
+export default MapPanel;

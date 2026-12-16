@@ -17,13 +17,13 @@ const AISection = () => {
 
   return (
     <section className="bg-rent-surface pt-0 pb-8 sm:pb-10 lg:pb-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="rounded bg-rent-background px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
           <div className="text-center">
             <h2 className="text-2xl font-bold text-rent-text sm:text-3xl">
               Nền tảng tìm kiếm và kết nối phòng
             </h2>
-            <div className="mx-auto mt-2 h-1 w-50 rounded-full bg-rent-primary" />
+            <div className="mx-auto mt-0.5 h-1 w-50 rounded-full bg-rent-primary" />
             <p className="mx-auto mt-4 max-w-5xl text-sm leading-6 text-rent-text-secondary">
               RENT mang đến giải pháp kết nối người tìm và chủ trên cùng
               một nền tảng, hỗ trợ tìm kiếm phòng, quản lý tin đăng,

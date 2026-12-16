@@ -47,7 +47,7 @@ const FAQ = () => {
 
   return (
     <section className="bg-rent-surface pt-0 pb-2 sm:pt-0 sm:pb-3">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="mb-6 text-center sm:mb-8">
           <h2 className="text-2xl font-bold text-rent-text sm:text-3xl">
             Câu hỏi thường gặp (F.A.Q)

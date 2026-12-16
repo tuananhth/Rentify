@@ -4,11 +4,13 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import Loading from "../../common/Loading";
+import { useRouteLoading } from "../../../hooks/useLoading";
 
 const { Content } = Layout;
 
 const PrivateLayout = () => {
   const [collapsed, setCollapsed] = useState(false);
+  const isRouteLoading = useRouteLoading();
 
   return (
     <ConfigProvider
@@ -48,6 +50,7 @@ const PrivateLayout = () => {
             onToggle={() => setCollapsed((prev) => !prev)}
           />
           <Content style={{ padding: 24, background: "#f7f8fa" }}>
+            {isRouteLoading && <Loading />}
             <Suspense fallback={<Loading />}>
               <Outlet />
             </Suspense>

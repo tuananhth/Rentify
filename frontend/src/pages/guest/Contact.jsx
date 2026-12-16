@@ -35,7 +35,7 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-16">
+      <section className="mx-auto max-w-7xl px-4 py-16 md:px-6">
         <div className="mb-12 text-center">
           <h2 className="mb-4 text-3xl font-bold text-rent-text">
             Chúng tôi có thể giúp gì cho bạn?
@@ -59,7 +59,7 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="bg-rent-secondary px-6 py-16">
+      <section className="bg-rent-secondary px-4 py-16 md:px-6">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <h2 className="mb-5 text-3xl font-bold text-rent-text">
