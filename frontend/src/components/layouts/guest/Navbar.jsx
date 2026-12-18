@@ -38,6 +38,7 @@ const Navbar = () => {
               </div>
             </div>
             <Link to="/contact" className="navbar-link">Liên hệ</Link>
+            <Link to="/feed" className="navbar-link">Bảng tin</Link>
           </div>
         </div>
 
@@ -135,6 +136,7 @@ const Navbar = () => {
                 <Link to="/rooms" onClick={closeMenu}>Phòng trọ</Link>
                 <Link to="/ky-tuc-xa" onClick={closeMenu}>Ký túc xá</Link>
                 <Link to="/contact" onClick={closeMenu}>Liên hệ</Link>
+                <Link to="/feed" onClick={closeMenu}>Bảng tin</Link>
 
                 {!isLoggedIn ? (
                   <>

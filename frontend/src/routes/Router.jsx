@@ -20,6 +20,7 @@ import AdminRooms from "../pages/private/Rooms";
 import Reports from "../pages/private/Reports";
 import ForgotPassword from "../pages/guest/auth/ForgotPassword";
 import Rooms from "../pages/guest/Rooms";
+import Feed from "../pages/guest/Feed";
 import Dashboard from "../pages/protected/Dashboard";
 import Profile from "../pages/protected/Profile";
 import Favorites from "../pages/protected/Favorites";
@@ -40,6 +41,10 @@ const router = createBrowserRouter([
       {
         path: "/rooms",
         element: <Rooms />,
+      },
+      {
+        path: "/feed",
+        element: <Feed />,
       },
       {
         path: "/about",

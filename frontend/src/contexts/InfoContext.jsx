@@ -2,6 +2,7 @@ import { createContext, useEffect, useState } from "react";
 import { authUserApi } from "../apis/authApi";
 import SplashLoading from "../components/common/SplashLoading";
 import Cookies from "js-cookie";
+import { socket } from "../utils/socket";
 
 const InfoContext = createContext();
 
@@ -22,6 +23,9 @@ const InfoProvider = ({ children }) => {
         const res = await authUserApi();
         if (res.success) {
           setInfo(res.data);
+          if (res.data?._id) {
+            socket.emit("setUserOnline", res.data._id);
+          }
         } else {
           clearSession();
           window.location.href = "/login";
