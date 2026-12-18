@@ -4,7 +4,7 @@ import { useToast } from "../../../hooks/useToast";
 import { useFormik } from "formik";
 import Cookies from "js-cookie";
 import { useInfo } from "../../../hooks/useInfo";
-import { loginApi, oAuthGoogleApi } from "../../../apis/clients/authApi";
+import { loginApi, oAuthGoogleApi } from "../../../apis/authApi";
 import { loginValidation } from "../../../validations/authValidation";
 import MainContainer from "../../../components/layouts/guest/MainContainer";
 import { GoogleLogin } from "@react-oauth/google";

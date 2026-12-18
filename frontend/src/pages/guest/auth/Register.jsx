@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useToast } from "../../../hooks/useToast";
 import { useFormik } from "formik";
-import { registerApi } from "../../../apis/clients/authApi";
+import { registerApi } from "../../../apis/authApi";
 import { registerValidation } from "../../../validations/authValidation";
 import MainContainer from "../../../components/layouts/guest/MainContainer";
 

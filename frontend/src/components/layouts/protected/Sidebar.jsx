@@ -18,7 +18,7 @@ const Sidebar = ({ collapsed, onToggle, mobileOpen, onCloseMobile }) => {
 
       <aside
         data-collapsed={isCollapsed || undefined}
-        className={`group fixed inset-y-0 left-0 z-50 flex h-screen w-56 shrink-0 flex-col border-r border-rent-border bg-white shadow-[2px_0_8px_rgba(0,0,0,0.03)] transition-all duration-200 data-collapsed:w-[64px] md:sticky md:top-0 md:z-40 md:translate-x-0 ${
+        className={`group fixed inset-y-0 left-0 z-50 flex h-screen w-56 shrink-0 flex-col border-r border-rent-border bg-white transition-all duration-200 data-collapsed:w-16 md:sticky md:top-0 md:z-40 md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -27,7 +27,7 @@ const Sidebar = ({ collapsed, onToggle, mobileOpen, onCloseMobile }) => {
           type="button"
           onClick={onToggle}
           aria-label={isCollapsed ? "Mở rộng menu" : "Thu gọn menu"}
-          className="absolute top-[33%] left-full z-50 hidden h-9 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-r-full bg-rent-primary text-white shadow-md transition-colors hover:bg-rent-primary-hover md:flex"
+          className="absolute top-1/3 left-full z-50 hidden h-9 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-r-full bg-rent-primary text-white transition-colors hover:bg-rent-primary-hover md:flex"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

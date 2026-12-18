@@ -1,9 +1,9 @@
+import React from 'react'
+
 const Notifications = () => {
   return (
-    <div>
-      chat
-    </div>
-  );
-};
+    <div>Notifications</div>
+  )
+}
 
-export default Notifications;
+export default Notifications

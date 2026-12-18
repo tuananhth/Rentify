@@ -1,4 +1,4 @@
-import instance from "../../utils/customizeAxios";
+import instance from "../utils/customizeAxios";
 
 const getRoomsApi = (categoryId = "", address = "", search = "") => {
   const URL_API = "rooms";
@@ -26,9 +26,4 @@ const deleteRoomApi = (id = "") => {
   return instance.delete(URL_API);
 };
 
-export {
-  getRoomsApi,
-  createRoomApi,
-  updateRoomApi,
-  deleteRoomApi,
-};
+export { getRoomsApi, createRoomApi, updateRoomApi, deleteRoomApi };

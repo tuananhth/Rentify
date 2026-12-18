@@ -1,4 +1,4 @@
-import instance from "../../utils/customizeAxios";
+import instance from "../utils/customizeAxios";
 
 const createReviewApi = (roomId = "", rating = 0, comment = "") => {
   const URL_API = "reviews";

@@ -1,4 +1,4 @@
-import instance from "../../utils/customizeAxios";
+import instance from "../utils/customizeAxios";
 
 const startChatApi = (receiverId = "", roomId = null) => {
   const URL_API = "chats";
@@ -20,8 +20,4 @@ const getChatDetailApi = (chatId = "") => {
   return instance.get(URL_API);
 };
 
-export {
-  startChatApi,
-  getMyChatsApi,
-  getChatDetailApi,
-};
+export { startChatApi, getMyChatsApi, getChatDetailApi };

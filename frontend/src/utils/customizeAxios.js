@@ -1,6 +1,6 @@
 import axios from "axios";
-import Cookies from 'js-cookie';
-import { refreshTokenApi } from '../apis/clients/authApi'
+import Cookies from "js-cookie";
+import { refreshTokenApi } from "../apis/authApi";
 
 const instance = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "",

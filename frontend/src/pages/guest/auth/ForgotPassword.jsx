@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useToast } from "../../../hooks/useToast";
-import { forgotPasswordApi } from "../../../apis/clients/authApi";
+import { forgotPasswordApi } from "../../../apis/authApi";
 import MainContainer from "../../../components/layouts/guest/MainContainer";
 
 const ForgotPassword = () => {

@@ -1,4 +1,4 @@
-import instance from "../../utils/customizeAxios";
+import instance from "../utils/customizeAxios";
 
 const createReportApi = (roomId = null, reason = "", description = "") => {
   const URL_API = "reports";

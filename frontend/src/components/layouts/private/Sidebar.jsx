@@ -1,91 +1,57 @@
-import { Layout, Menu, Button } from "antd";
-import {
-  DashboardOutlined,
-  UserOutlined,
-  AppstoreOutlined,
-  HomeOutlined,
-  FlagOutlined,
-  LeftOutlined,
-  RightOutlined,
-} from "@ant-design/icons";
-import { useLocation, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
-const { Sider } = Layout;
-
-const Sidebar = ({ collapsed, onToggle }) => {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  const menuItems = [
-    {
-      key: "/admin/dashboard",
-      icon: <DashboardOutlined />,
-      label: "Tổng quan",
-    },
-    {
-      key: "/admin/users",
-      icon: <UserOutlined />,
-      label: "Người dùng",
-    },
-    {
-      key: "/admin/categories",
-      icon: <AppstoreOutlined />,
-      label: "Danh mục",
-    },
-    {
-      key: "/admin/rooms",
-      icon: <HomeOutlined />,
-      label: "Phòng trọ",
-    },
-    {
-      key: "/admin/reports",
-      icon: <FlagOutlined />,
-      label: "Báo cáo vi phạm",
-    },
-  ];
-
+const Sidebar = () => {
   return (
-    <Sider
-      collapsible
-      collapsed={collapsed}
-      trigger={null}
-      width={240}
-      collapsedWidth={76}
-      theme="light"
-      style={{
-        background: "#ffffff",
-        borderRight: "1px solid #e2e8f0",
-        position: "relative",
-      }}
-    >
-      <div className="flex items-center justify-between px-5 pt-5 pb-3">
-        {!collapsed && (
-          <span className="text-lg font-bold text-rent-text">Dashboard</span>
-        )}
-        <Button
-          size="small"
-          shape="circle"
-          icon={collapsed ? <RightOutlined /> : <LeftOutlined />}
-          onClick={onToggle}
-          aria-label="Thu gọn hoặc mở rộng menu"
-          style={{
-            borderColor: "#e2e8f0",
-            color: "#64748b",
-            marginLeft: collapsed ? "auto" : undefined,
-            marginRight: collapsed ? "auto" : undefined,
-          }}
-        />
-      </div>
+    <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
+      <div className="h-14 shrink-0 border-b border-slate-100 bg-white" />
 
-      <Menu
-        theme="light"
-        mode="inline"
-        selectedKeys={[location.pathname]}
-        items={menuItems}
-        onClick={({ key }) => navigate(key)}
-        style={{ borderInlineEnd: 0, paddingTop: 4 }}
-      />
-    </Sider>
+      <nav className="flex flex-1 flex-col overflow-y-auto py-2">
+        <NavLink to="/admin/dashboard" className="admin-nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" className="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+          </svg>
+          <span>Tổng quan hệ thống</span>
+        </NavLink>
+
+        <NavLink to="/admin/users" className="admin-nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" className="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+          <span>Quản lý người dùng</span>
+        </NavLink>
+
+        <NavLink to="/admin/categories" className="admin-nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" className="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+            <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+          </svg>
+          <span>Quản lý danh mục</span>
+        </NavLink>
+
+        <NavLink to="/admin/rooms" className="admin-nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" className="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+            <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+          </svg>
+          <span>Quản lý phòng trọ</span>
+        </NavLink>
+
+        <NavLink to="/admin/reports" className="admin-nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" className="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+          </svg>
+          <span>Quản lý báo cáo</span>
+        </NavLink>
+
+        <NavLink
+          to="/logout"
+          className="mt-2 flex items-center gap-3 px-5 py-3 text-sm text-slate-700 transition-colors hover:bg-slate-100"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" className="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+          </svg>
+          <span>Đăng xuất</span>
+        </NavLink>
+      </nav>
+    </aside>
   );
 };
 

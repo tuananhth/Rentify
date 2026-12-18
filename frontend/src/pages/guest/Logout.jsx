@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Cookies from "js-cookie";
-import { logoutApi } from "../../apis/clients/authApi";
+import { logoutApi } from "../../apis/authApi";
 import { useInfo } from "../../hooks/useInfo";
 import { useToast } from "../../hooks/useToast";
 

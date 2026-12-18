@@ -1,4 +1,4 @@
-import instance from "../../utils/customizeAxios";
+import instance from "../utils/customizeAxios";
 
 const getMyNotificationsApi = (page = 1, limit = 10) => {
   const URL_API = "notifications";

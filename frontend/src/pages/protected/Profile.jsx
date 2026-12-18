@@ -2,13 +2,8 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useInfo } from "../../hooks/useInfo";
 import { useToast } from "../../hooks/useToast";
-import { updateProfileApi } from "../../apis/clients/userApi";
-
-const ROLE_LABELS = {
-  user: "Người dùng",
-  landlord: "Chủ trọ",
-  admin: "Quản trị viên",
-};
+import { updateProfileApi } from "../../apis/userApi";
+import { updateProfileValidation } from "../../validations/profileValidation";
 
 const Profile = () => {
   const { info, setInfo } = useInfo();
@@ -43,39 +38,54 @@ const Profile = () => {
         setInfo(res.data);
         setAvatarPreview(res.data?.avatar || previewUrl);
         setAvatarUploaded(true);
-        handleShowToast(res.message || "Cập nhật ảnh đại diện thành công!", "success");
+        handleShowToast(
+          res.message || "Cập nhật ảnh đại diện thành công!",
+          "success",
+        );
       } else {
         setAvatarPreview(info?.avatar || "");
-        handleShowToast(res.message || "Cập nhật ảnh đại diện thất bại!", "error");
+        handleShowToast(
+          res.message || "Cập nhật ảnh đại diện thất bại!",
+          "error",
+        );
       }
     } catch (error) {
       setAvatarPreview(info?.avatar || "");
-      handleShowToast(error?.message || error?.response?.data?.message || "Cập nhật ảnh đại diện thất bại!", "error");
+      handleShowToast(
+        error?.message ||
+          error?.response?.data?.message ||
+          "Cập nhật ảnh đại diện thất bại!",
+        "error",
+      );
     } finally {
       setUploadingAvatar(false);
       event.target.value = "";
     }
   };
 
-  const validateForm = () => {
-    const nextErrors = {};
-    const trimmedName = userName.trim();
-    const trimmedPhone = phone.trim();
-
-    if (trimmedName.length < 3 || trimmedName.length > 50) {
-      nextErrors.userName = "Họ tên phải từ 3 đến 50 ký tự.";
+  const validateForm = async () => {
+    try {
+      await updateProfileValidation.validate(
+        { userName, phone },
+        { abortEarly: false },
+      );
+      setErrors({});
+      return true;
+    } catch (validationError) {
+      const nextErrors = {};
+      validationError.inner?.forEach((err) => {
+        if (err.path && !nextErrors[err.path]) {
+          nextErrors[err.path] = err.message;
+        }
+      });
+      setErrors(nextErrors);
+      return false;
     }
-    if (trimmedPhone && !/^[0-9]{10}$/.test(trimmedPhone)) {
-      nextErrors.phone = "Số điện thoại phải gồm đúng 10 chữ số.";
-    }
-
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!validateForm()) return;
+    if (!(await validateForm())) return;
 
     const formData = new FormData();
     const trimmedName = userName.trim();
@@ -100,51 +110,67 @@ const Profile = () => {
         setInfo(res.data);
         setUserName(res.data?.userName || trimmedName);
         setPhone(res.data?.phone || "");
-        handleShowToast(res.message || "Cập nhật thông tin thành công!", "success");
+        handleShowToast(
+          res.message || "Cập nhật thông tin thành công!",
+          "success",
+        );
       } else {
         handleShowToast(res.message || "Cập nhật thông tin thất bại!", "error");
       }
     } catch (error) {
-      handleShowToast(error?.message || error?.response?.data?.message || "Cập nhật thông tin thất bại!", "error");
+      handleShowToast(
+        error?.message ||
+          error?.response?.data?.message ||
+          "Cập nhật thông tin thất bại!",
+        "error",
+      );
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-rent-background px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        {/* Breadcrumb */}
-        <nav className="mb-4 flex items-center gap-2 text-xs font-medium text-rent-text-secondary">
-          <Link
-            to="/dashboard"
-            className="flex items-center gap-1.5 transition-colors hover:text-rent-primary"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="size-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" />
-              <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" />
-            </svg>
-            <span>TỔNG QUAN</span>
+    <div className="min-h-screen bg-gray-100 px-4 pb-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-b-lg border-x border-b border-rent-border bg-white shadow-xs">
+        {/* Top Logo Bar */}
+        <header className="border-b border-rent-border bg-white px-6 py-4 sm:px-8">
+          <Link to="/" className="inline-flex shrink-0 items-center">
+            <span className="text-lg font-extrabold tracking-tight text-rent-primary lg:text-xl">
+              RENT HOUSE
+            </span>
           </Link>
-          <span>/</span>
-          <span className="text-rent-text">Hồ sơ cá nhân</span>
-        </nav>
+        </header>
 
-        {/* Tab Header */}
-        <div className="mb-6 flex items-center gap-6 border-b border-rent-border">
-          <div className="flex items-center gap-2 border-b-2 border-rent-primary pb-3 text-xs font-semibold tracking-wide text-rent-primary uppercase">
-            <svg xmlns="http://www.w3.org/2000/svg" className="size-4" viewBox="0 0 24 24" fill="currentColor">
-              <path fillRule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clipRule="evenodd" />
-            </svg>
-            <span>Thông tin cơ bản</span>
-          </div>
+        {/* Gray Breadcrumb Bar */}
+        <div className="border-b border-rent-border bg-slate-100 px-6 py-3 sm:px-8">
+          <nav className="flex items-center gap-2 text-xs leading-none font-medium text-rent-text-secondary">
+            <Link
+              to="/dashboard"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-rent-primary"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="size-3.5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" />
+                <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" />
+              </svg>
+              <span>Tổng quan</span>
+            </Link>
+            <span className="text-slate-400">/</span>
+            <span className="text-rent-text">Hồ sơ cá nhân</span>
+          </nav>
         </div>
 
         {/* Main 2-Column Content */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 bg-white p-6 sm:p-8 lg:grid-cols-12">
           {/* Left: Avatar Card */}
           <section className="rounded-lg border border-rent-border bg-white p-5 shadow-xs lg:col-span-5">
-            <h2 className="mb-4 text-sm font-medium text-rent-text">Ảnh đại diện</h2>
+            <h2 className="mb-4 text-sm font-medium text-rent-text">
+              Ảnh đại diện
+            </h2>
 
             <div className="flex flex-col items-center justify-center rounded-md border border-rent-border px-6 py-10 text-center">
               {avatarPreview ? (
@@ -165,8 +191,19 @@ const Profile = () => {
 
               {avatarUploaded && (
                 <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rent-success">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="size-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                    />
                   </svg>
                   <span>Tải ảnh lên thành công</span>
                 </p>
@@ -186,10 +223,23 @@ const Profile = () => {
                 onClick={() => fileInputRef.current?.click()}
                 className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded bg-rent-primary px-4 py-2 text-xs font-semibold tracking-wide text-white uppercase shadow-xs transition-colors hover:bg-rent-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="size-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z"
+                  />
                 </svg>
-                <span>{uploadingAvatar ? "Đang tải lên..." : "Tải ảnh đại diện"}</span>
+                <span>
+                  {uploadingAvatar ? "Đang tải lên..." : "Tải ảnh đại diện"}
+                </span>
               </button>
             </div>
           </section>
@@ -197,7 +247,12 @@ const Profile = () => {
           {/* Right: Personal Info Form Card */}
           <section className="rounded-lg border border-rent-border bg-white p-5 shadow-xs lg:col-span-7">
             <h2 className="mb-5 flex items-center gap-2 text-sm font-medium text-rent-text">
-              <svg xmlns="http://www.w3.org/2000/svg" className="size-4 text-rent-text-secondary" viewBox="0 0 24 24" fill="currentColor">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="size-4 text-rent-text-secondary"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
                 <path d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z" />
               </svg>
               <span>Thay đổi thông tin cá nhân</span>
@@ -223,7 +278,9 @@ const Profile = () => {
                   />
                 </div>
                 {errors.userName && (
-                  <p className="mt-1 text-xs text-rent-error">{errors.userName}</p>
+                  <p className="mt-1 text-xs text-rent-error">
+                    {errors.userName}
+                  </p>
                 )}
               </div>
 
@@ -279,7 +336,13 @@ const Profile = () => {
                   <input
                     id="role"
                     type="text"
-                    value={ROLE_LABELS[info?.role] || "Người dùng"}
+                    value={
+                      info?.role === "admin"
+                        ? "Quản trị viên"
+                        : info?.role === "landlord"
+                          ? "Chủ trọ"
+                          : "Người dùng"
+                    }
                     disabled
                     className="w-full cursor-not-allowed rounded border border-rent-border bg-slate-50 px-3.5 py-2.5 text-sm text-rent-text-secondary"
                   />
@@ -295,7 +358,11 @@ const Profile = () => {
                   <input
                     id="provider"
                     type="text"
-                    value={info?.provider === "GOOGLE" ? "Google" : "Tài khoản nội bộ"}
+                    value={
+                      info?.provider === "GOOGLE"
+                        ? "Google"
+                        : "Tài khoản nội bộ"
+                    }
                     disabled
                     className="w-full cursor-not-allowed rounded border border-rent-border bg-slate-50 px-3.5 py-2.5 text-sm text-rent-text-secondary"
                   />

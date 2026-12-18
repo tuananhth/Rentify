@@ -1,9 +1,8 @@
+import React from 'react'
 
 const Bookings = () => {
   return (
-    <div>
-      Booking
-    </div>
+    <div>Bookings</div>
   )
 }
 

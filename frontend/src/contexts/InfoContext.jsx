@@ -1,7 +1,7 @@
-import { createContext, useEffect, useState } from 'react';
-import { authUserApi } from '../apis/clients/authApi';
-import SplashLoading from '../components/common/SplashLoading';
-import Cookies from 'js-cookie';
+import { createContext, useEffect, useState } from "react";
+import { authUserApi } from "../apis/authApi";
+import SplashLoading from "../components/common/SplashLoading";
+import Cookies from "js-cookie";
 
 const InfoContext = createContext();
 
@@ -11,9 +11,9 @@ const InfoProvider = ({ children }) => {
 
   useEffect(() => {
     const clearSession = () => {
-      Cookies.remove('accessToken');
-      Cookies.remove('refreshToken');
-      Cookies.remove('user');
+      Cookies.remove("accessToken");
+      Cookies.remove("refreshToken");
+      Cookies.remove("user");
       setInfo({});
     };
 
@@ -23,8 +23,8 @@ const InfoProvider = ({ children }) => {
         if (res.success) {
           setInfo(res.data);
         } else {
-          clearSession();      
-          window.location.href = '/login';
+          clearSession();
+          window.location.href = "/login";
           return;
         }
       } catch (error) {
@@ -36,7 +36,7 @@ const InfoProvider = ({ children }) => {
       }
     };
 
-    const accessToken = Cookies.get('accessToken');
+    const accessToken = Cookies.get("accessToken");
     if (accessToken) {
       handleGetInfo();
     } else {
@@ -48,7 +48,11 @@ const InfoProvider = ({ children }) => {
     return <SplashLoading />;
   }
 
-  return <InfoContext.Provider value={{ info, setInfo }}>{children}</InfoContext.Provider>;
+  return (
+    <InfoContext.Provider value={{ info, setInfo }}>
+      {children}
+    </InfoContext.Provider>
+  );
 };
 
 export { InfoContext, InfoProvider };

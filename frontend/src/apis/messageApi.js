@@ -1,4 +1,4 @@
-import instance from "../../utils/customizeAxios";
+import instance from "../utils/customizeAxios";
 
 const sendMessageApi = (chatId = "", content = "", images = []) => {
   const URL_API = `messages/${chatId}`;

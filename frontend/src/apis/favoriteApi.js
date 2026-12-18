@@ -1,4 +1,4 @@
-import instance from "../../utils/customizeAxios";
+import instance from "../utils/customizeAxios";
 
 const addFavoriteApi = (roomId = "") => {
   const URL_API = `favorites/${roomId}`;
