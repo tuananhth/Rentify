@@ -53,7 +53,7 @@ const Profile = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f3f5f7] px-4 py-6 sm:px-6">
+    <main className="min-w-0 flex-1">
       <div className="mx-auto max-w-4xl">
         <section className="overflow-hidden rounded-lg border border-gray-200 bg-white">
           <div className="relative h-32 overflow-hidden bg-[#c5d7d9] sm:h-36">
@@ -111,6 +111,11 @@ const Profile = () => {
               </div>
 
               <p className="mt-1.5 text-sm text-gray-500">{info?.email}</p>
+              {info?.phone && (
+                <p className="mt-1 text-sm text-gray-500">
+                  Số điện thoại: <span className="font-medium text-gray-700">{info.phone}</span>
+                </p>
+              )}
 
               <div className="mt-5">
                 <button type="button" onClick={() => setIsEditModalOpen(true)} className="cursor-pointer rounded-full bg-rent-primary px-5 py-2 text-sm font-medium text-white">
@@ -123,7 +128,7 @@ const Profile = () => {
       </div>
 
       <ProfileEditModal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)} />
-    </div>
+    </main>
   );
 };
 

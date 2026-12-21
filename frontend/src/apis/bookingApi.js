@@ -12,10 +12,10 @@ const createBookingApi = (roomId, bookingDate, bookingTime, note = "") => {
   return instance.post(URL_API, data);
 };
 
-const getMyBookingsApi = () => {
+const getMyBookingsApi = (params = {}) => {
   const URL_API = "bookings/me";
 
-  return instance.get(URL_API);
+  return instance.get(URL_API, { params });
 };
 
 const getBookingDetailApi = (id) => {

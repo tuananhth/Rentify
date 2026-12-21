@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import FAQ from "./home/FAQ";
 import Benefits from "./home/Benefits";
 import PlatformOverview from "./home/PlatformOverview";
+import HowItWorks from "./home/HowItWorks";
 
 const Home = () => {
   return (
@@ -42,16 +43,14 @@ const Home = () => {
               px-7 py-2.5 text-sm font-semibold text-white transition hover:bg-rent-primary-hover md:inline-flex md:w-auto">Khám phá ngay</Link>
           </div>
           <div className="flex w-full items-center justify-center md:w-[55%]">
-            <img
-              src="/images/hero-logo1.png"
-              alt="Tìm kiếm phòng trọ"
-              className="h-auto w-full object-contain"
-            />
+            <img src="/images/hero-banner.png" alt="Tìm kiếm phòng trọ"
+              className="h-auto w-full object-contain"/>
           </div>
         </div>
       </section>
       <Benefits />
       <PlatformOverview />
+      <HowItWorks />
       <FAQ />
       <section className="bg-rent-surface pt-0 pb-6 sm:pt-0 sm:pb-8">
         <div className="mx-auto max-w-7xl px-4 md:px-6">

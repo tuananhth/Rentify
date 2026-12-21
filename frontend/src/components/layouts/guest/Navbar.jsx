@@ -7,7 +7,20 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isLoggedIn = Object.keys(info).length > 0;
   const isLandlord = info?.role === 'landlord';
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false);
+
   const closeMenu = () => setIsMenuOpen(false);
+
+  const toggleProfileMenu = () => {
+    setIsProfileMenuOpen((prev) => !prev);
+  };
+
+  const toggleCategoryMenu = () => {
+    setIsCategoryMenuOpen((prev) => !prev);
+  };
+
+  const closeCategoryMenu = () => setIsCategoryMenuOpen(false);
 
   return (
     <nav className="navbar">
@@ -23,22 +36,48 @@ const Navbar = () => {
             <Link to="/" className="navbar-link">Trang chủ</Link>
             <Link to="/about" className="navbar-link">Giới thiệu</Link>
 
-            <div className="navbar-dropdown">
-              <button type="button" className="navbar-dropdown-button">
+            <div className={`navbar-dropdown ${isCategoryMenuOpen ? "is-open" : ""}`}>
+              <button
+                type="button"
+                className="navbar-dropdown-button"
+                onClick={toggleCategoryMenu}
+                aria-expanded={isCategoryMenuOpen}
+              >
                 Loại hình cho thuê
-                <svg xmlns="http://www.w3.org/2000/svg" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m6 9 6 6 6-6" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  className="size-4"
+                >
+                  <path d="M4.5 7L10 12.5L15.5 7H4.5Z" />
                 </svg>
               </button>
+
               <div className="navbar-dropdown-menu">
                 <div className="navbar-dropdown-content">
-                  <Link to="/rooms" className="navbar-dropdown-item">Phòng trọ</Link>
-                  <Link to="/ky-tuc-xa" className="navbar-dropdown-item">Ký túc xá</Link>
+                  <Link
+                    to="/rooms"
+                    onClick={closeCategoryMenu}
+                    className="navbar-dropdown-item"
+                  >
+                    Phòng trọ
+                  </Link>
+                  <Link
+                    to="/ky-tuc-xa"
+                    onClick={closeCategoryMenu}
+                    className="navbar-dropdown-item"
+                  >
+                    Ký túc xá
+                  </Link>
                 </div>
               </div>
             </div>
+
             <Link to="/contact" className="navbar-link">Liên hệ</Link>
-            <Link to="/feed" className="navbar-link">Bảng tin</Link>
+            {isLoggedIn && (
+              <Link to="/feed" className="navbar-link">Bảng tin</Link>
+            )}
           </div>
         </div>
 
@@ -49,16 +88,19 @@ const Navbar = () => {
               <Link to="/login" className="navbar-login">Đăng nhập</Link>
             </>
           ) : (
-            <div className="navbar-dropdown">
-              <Link
-                to={info?.role === "admin" ? "/admin/dashboard" : "/dashboard"}
-                className="flex items-center gap-1.5 text-sm font-medium text-rent-text hover:text-rent-primary"
+            <div className={`navbar-dropdown ${isProfileMenuOpen ? "is-open" : ""}`}>
+              <button
+                type="button"
+                onClick={toggleProfileMenu}
+                className="flex cursor-pointer items-center gap-1.5 text-sm font-medium text-rent-text hover:text-rent-primary"
+                aria-expanded={isProfileMenuOpen}
+                aria-label="Tài khoản"
               >
                 {info?.avatar ? (
                   <img
                     src={info.avatar}
                     alt={info?.userName || "Avatar"}
-                    className="size-9 rounded-full object-cover border border-rent-border"
+                    className="size-9 rounded-full border border-rent-border object-cover"
                   />
                 ) : (
                   <span className="flex size-9 items-center justify-center rounded-full bg-gray-400 text-white">
@@ -67,6 +109,7 @@ const Navbar = () => {
                     </svg>
                   </span>
                 )}
+
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 20 20"
@@ -75,22 +118,61 @@ const Navbar = () => {
                 >
                   <path d="M4.5 7L10 12.5L15.5 7H4.5Z" />
                 </svg>
-              </Link>
+              </button>
+
               <div className="navbar-dropdown-menu right-0 left-auto">
                 <div className="navbar-dropdown-content">
                   {info?.role === "admin" ? (
-                    <Link to="/admin/dashboard" className="navbar-dropdown-item">Quản trị hệ thống</Link>
+                    <Link
+                      to="/admin/dashboard"
+                      onClick={() => setIsProfileMenuOpen(false)}
+                      className="navbar-dropdown-item"
+                    >
+                      Quản trị hệ thống
+                    </Link>
                   ) : (
-                    <Link to="/dashboard" className="navbar-dropdown-item">Trang quản lý</Link>
+                    <Link
+                      to="/dashboard"
+                      onClick={() => setIsProfileMenuOpen(false)}
+                      className="navbar-dropdown-item"
+                    >
+                      Trang quản lý
+                    </Link>
                   )}
+
                   {isLandlord && (
                     <>
-                      <Link to="/landlord/rooms" className="navbar-dropdown-item">Phòng của tôi</Link>
-                      <Link to="/landlord/bookings" className="navbar-dropdown-item">Duyệt lịch hẹn</Link>
-                      <Link to="/landlord/rooms/create" className="navbar-dropdown-item">Đăng tin</Link>
+                      <Link
+                        to="/landlord/rooms"
+                        onClick={() => setIsProfileMenuOpen(false)}
+                        className="navbar-dropdown-item"
+                      >
+                        Phòng của tôi
+                      </Link>
+                      <Link
+                        to="/landlord/bookings"
+                        onClick={() => setIsProfileMenuOpen(false)}
+                        className="navbar-dropdown-item"
+                      >
+                        Duyệt lịch hẹn
+                      </Link>
+                      <Link
+                        to="/landlord/rooms/create"
+                        onClick={() => setIsProfileMenuOpen(false)}
+                        className="navbar-dropdown-item"
+                      >
+                        Đăng tin
+                      </Link>
                     </>
                   )}
-                  <Link to="/logout" className="navbar-dropdown-item">Đăng xuất</Link>
+
+                  <Link
+                    to="/logout"
+                    onClick={() => setIsProfileMenuOpen(false)}
+                    className="navbar-dropdown-item"
+                  >
+                    Đăng xuất
+                  </Link>
                 </div>
               </div>
             </div>
@@ -119,7 +201,8 @@ const Navbar = () => {
               <button
                 type="button"
                 className="navbar-mobile-close"
-                onClick={closeMenu}>
+                onClick={closeMenu}
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m9 18 6-6-6-6" />
                 </svg>
@@ -132,7 +215,9 @@ const Navbar = () => {
                 <Link to="/rooms" onClick={closeMenu}>Phòng trọ</Link>
                 <Link to="/ky-tuc-xa" onClick={closeMenu}>Ký túc xá</Link>
                 <Link to="/contact" onClick={closeMenu}>Liên hệ</Link>
-                <Link to="/feed" onClick={closeMenu}>Bảng tin</Link>
+                {isLoggedIn && (
+                  <Link to="/feed" onClick={closeMenu}>Bảng tin</Link>
+                )}
 
                 {!isLoggedIn ? (
                   <>
@@ -147,6 +232,7 @@ const Navbar = () => {
                     >
                       {info?.role === "admin" ? "Quản trị hệ thống" : "Trang quản lý"}
                     </Link>
+
                     {isLandlord && (
                       <>
                         <Link to="/landlord/rooms" onClick={closeMenu}>Phòng của tôi</Link>
@@ -154,6 +240,7 @@ const Navbar = () => {
                         <Link to="/landlord/rooms/create" onClick={closeMenu}>Đăng tin cho thuê</Link>
                       </>
                     )}
+
                     <Link to="/logout" onClick={closeMenu}>Đăng xuất</Link>
                   </>
                 )}
@@ -166,4 +253,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar
+export default Navbar;

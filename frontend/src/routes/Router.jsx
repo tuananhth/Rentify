@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import GuestLayout from "../components/layouts/guest/GuestLayout";
+import FeedLayout from "../components/layouts/FeedLayout";
 import Home from "../pages/guest/Home";
 import Logout from "../pages/guest/Logout";
 import Register from "../pages/guest/auth/Register";
@@ -43,8 +44,46 @@ const router = createBrowserRouter([
         element: <Rooms />,
       },
       {
-        path: "/feed",
-        element: <Feed />,
+        element: <FeedLayout />,
+        children: [
+          {
+            path: "/feed",
+            element: <Feed />,
+          },
+          {
+            element: <ProtectedRouter />,
+            children: [
+              {
+                path: "/profile",
+                element: <Profile />,
+              },
+              {
+                path: "/favorites",
+                element: <Favorites />,
+              },
+              {
+                path: "/bookings",
+                element: <Bookings />,
+              },
+              {
+                path: "/chat",
+                element: <Chat />,
+              },
+              {
+                path: "/notifications",
+                element: <Notifications />,
+              },
+              {
+                path: "/landlord/rooms",
+                element: <MyRooms />,
+              },
+              {
+                path: "/landlord/bookings",
+                element: <LandlordBookings />,
+              },
+            ],
+          },
+        ],
       },
       {
         path: "/about",
@@ -78,7 +117,7 @@ const router = createBrowserRouter([
     ],
   },
   {
-    element: <ProtectedRouter />,
+    element: <ProtectedRouter allowedRoles={["landlord"]} />,
     children: [
       {
         element: <ProtectedLayout />,
@@ -88,34 +127,6 @@ const router = createBrowserRouter([
             element: <Dashboard />,
           },
         ],
-      },
-      {
-        path: "/profile",
-        element: <Profile />,
-      },
-      {
-        path: "/favorites",
-        element: <Favorites />,
-      },
-      {
-        path: "/bookings",
-        element: <Bookings />,
-      },
-      {
-        path: "/chat",
-        element: <Chat />,
-      },
-      {
-        path: "/notifications",
-        element: <Notifications />,
-      },
-      {
-        path: "/landlord/rooms",
-        element: <MyRooms />,
-      },
-      {
-        path: "/landlord/bookings",
-        element: <LandlordBookings />,
       },
     ],
   },
