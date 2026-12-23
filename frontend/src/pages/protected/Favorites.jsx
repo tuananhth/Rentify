@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { createBookingApi } from "../../apis/bookingApi";
 import { startChatApi } from "../../apis/chatApi";
 import { getMyFavoritesApi, removeFavoriteApi } from "../../apis/favoriteApi";
@@ -16,7 +16,6 @@ const ROOM_STATUS_LABEL = {
 const Favorites = () => {
   const { info } = useInfo();
   const { handleShowToast } = useToast();
-  const navigate = useNavigate();
 
   const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -88,7 +87,11 @@ const Favorites = () => {
     try {
       const res = await startChatApi(ownerId, room._id);
       if (res?.success && res.data?._id) {
-        navigate(`/chat?chatId=${res.data._id}`);
+        window.dispatchEvent(
+          new CustomEvent("openFloatingChat", {
+            detail: { chatId: res.data._id },
+          })
+        );
       } else {
         handleShowToast(res?.message || "Không thể mở cuộc trò chuyện", "error");
       }
@@ -143,7 +146,8 @@ const Favorites = () => {
   const todayStr = new Date().toISOString().split("T")[0];
 
   return (
-    <main className="min-w-0 flex-1 space-y-4">
+    <main className="min-w-0 flex-1 bg-rent-background py-6">
+      <div className="mx-auto w-full max-w-7xl space-y-4 px-4 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-gray-200 bg-white p-4 shadow-xs sm:p-5">
         <div>
           <h1 className="text-lg font-semibold text-gray-900">Phòng yêu thích</h1>
@@ -432,6 +436,7 @@ const Favorites = () => {
           </div>
         </div>
       )}
+      </div>
     </main>
   );
 };

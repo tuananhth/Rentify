@@ -1,14 +1,17 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useInfo } from '../../../hooks/useInfo';
+import CreateRoomModal from '../../common/CreateRoomModal';
 
 const Navbar = () => {
   const { info } = useInfo();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isLoggedIn = Object.keys(info).length > 0;
   const isLandlord = info?.role === 'landlord';
+  const isAdmin = info?.role === 'admin';
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false);
+  const [isCreateRoomOpen, setIsCreateRoomOpen] = useState(false);
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -75,9 +78,6 @@ const Navbar = () => {
             </div>
 
             <Link to="/contact" className="navbar-link">Liên hệ</Link>
-            {isLoggedIn && (
-              <Link to="/feed" className="navbar-link">Bảng tin</Link>
-            )}
           </div>
         </div>
 
@@ -122,7 +122,7 @@ const Navbar = () => {
 
               <div className="navbar-dropdown-menu right-0 left-auto">
                 <div className="navbar-dropdown-content">
-                  {info?.role === "admin" ? (
+                  {isAdmin ? (
                     <Link
                       to="/admin/dashboard"
                       onClick={() => setIsProfileMenuOpen(false)}
@@ -132,11 +132,11 @@ const Navbar = () => {
                     </Link>
                   ) : (
                     <Link
-                      to="/dashboard"
+                      to="/profile"
                       onClick={() => setIsProfileMenuOpen(false)}
                       className="navbar-dropdown-item"
                     >
-                      Trang quản lý
+                      Hồ sơ cá nhân
                     </Link>
                   )}
 
@@ -156,13 +156,16 @@ const Navbar = () => {
                       >
                         Duyệt lịch hẹn
                       </Link>
-                      <Link
-                        to="/landlord/rooms/create"
-                        onClick={() => setIsProfileMenuOpen(false)}
-                        className="navbar-dropdown-item"
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsProfileMenuOpen(false);
+                          setIsCreateRoomOpen(true);
+                        }}
+                        className="navbar-dropdown-item w-full cursor-pointer text-left"
                       >
                         Đăng tin
-                      </Link>
+                      </button>
                     </>
                   )}
 
@@ -215,9 +218,6 @@ const Navbar = () => {
                 <Link to="/rooms" onClick={closeMenu}>Phòng trọ</Link>
                 <Link to="/ky-tuc-xa" onClick={closeMenu}>Ký túc xá</Link>
                 <Link to="/contact" onClick={closeMenu}>Liên hệ</Link>
-                {isLoggedIn && (
-                  <Link to="/feed" onClick={closeMenu}>Bảng tin</Link>
-                )}
 
                 {!isLoggedIn ? (
                   <>
@@ -227,17 +227,26 @@ const Navbar = () => {
                 ) : (
                   <>
                     <Link
-                      to={info?.role === "admin" ? "/admin/dashboard" : "/dashboard"}
+                      to={isAdmin ? "/admin/dashboard" : "/profile"}
                       onClick={closeMenu}
                     >
-                      {info?.role === "admin" ? "Quản trị hệ thống" : "Trang quản lý"}
+                      {isAdmin ? "Quản trị hệ thống" : "Hồ sơ cá nhân"}
                     </Link>
 
                     {isLandlord && (
                       <>
                         <Link to="/landlord/rooms" onClick={closeMenu}>Phòng của tôi</Link>
                         <Link to="/landlord/bookings" onClick={closeMenu}>Lịch hẹn của tôi</Link>
-                        <Link to="/landlord/rooms/create" onClick={closeMenu}>Đăng tin cho thuê</Link>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            closeMenu();
+                            setIsCreateRoomOpen(true);
+                          }}
+                          className="cursor-pointer text-left"
+                        >
+                          Đăng tin cho thuê
+                        </button>
                       </>
                     )}
 
@@ -249,6 +258,13 @@ const Navbar = () => {
           </>
         )}
       </div>
+
+      {isLandlord && (
+        <CreateRoomModal
+          isOpen={isCreateRoomOpen}
+          onClose={() => setIsCreateRoomOpen(false)}
+        />
+      )}
     </nav>
   );
 };

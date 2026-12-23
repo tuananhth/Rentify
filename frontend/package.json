@@ -10,12 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fullcalendar/interaction": "^6.1.22",
     "@fullcalendar/react": "^7.2.0",
-    "@fullcalendar/timegrid": "^6.1.22",
     "@react-oauth/google": "^0.13.5",
     "@tailwindcss/vite": "^4.3.5",
-    "antd": "^6.7.2",
     "axios": "^1.21.1",
     "formik": "^2.4.9",
     "js-cookie": "^3.0.8",

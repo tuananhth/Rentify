@@ -8,7 +8,8 @@ const InfoContext = createContext();
 
 const InfoProvider = ({ children }) => {
   const [info, setInfo] = useState({});
-  const [loading, setLoading] = useState(true);
+  const [onlineUsers, setOnlineUsers] = useState([]);
+  const [loading, setLoading] = useState(() => Boolean(Cookies.get("accessToken")));
 
   useEffect(() => {
     const clearSession = () => {
@@ -43,17 +44,34 @@ const InfoProvider = ({ children }) => {
     const accessToken = Cookies.get("accessToken");
     if (accessToken) {
       handleGetInfo();
-    } else {
-      setLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    const handleOnlineUsers = (users) => {
+      setOnlineUsers(Array.isArray(users) ? users : []);
+    };
+    const handleConnect = () => {
+      if (info?._id) {
+        socket.emit("setUserOnline", info._id);
+      }
+    };
+
+    socket.on("onlineUsers", handleOnlineUsers);
+    socket.on("connect", handleConnect);
+
+    return () => {
+      socket.off("onlineUsers", handleOnlineUsers);
+      socket.off("connect", handleConnect);
+    };
+  }, [info?._id]);
 
   if (loading) {
     return <SplashLoading />;
   }
 
   return (
-    <InfoContext.Provider value={{ info, setInfo }}>
+    <InfoContext.Provider value={{ info, setInfo, onlineUsers }}>
       {children}
     </InfoContext.Provider>
   );

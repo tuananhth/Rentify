@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { useInfo } from '../hooks/useInfo'
-import Forbidden from '../pages/guest/Forbidden'
+import Forbidden from '../pages/guest/errors/Forbidden'
 
 const ProtectedRouter = ({ allowedRoles = [] }) => {
   const { info } = useInfo()

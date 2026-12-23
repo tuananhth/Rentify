@@ -1,5 +1,6 @@
 import messageModel from "../models/messageModel.js";
 import chatModel from "../models/chatModel.js";
+import { io } from "../configs/socket.js";
 
 export const sendMessageService = async (chatId, userId, data) => {
   const chat = await chatModel.findById(chatId);
@@ -27,7 +28,16 @@ export const sendMessageService = async (chatId, userId, data) => {
   chat.lastMessageAt = message.createdAt;
   await chat.save();
 
-  return message;
+  const populatedMessage = await messageModel
+    .findById(message._id)
+    .populate("userId", "userName avatar");
+
+  io.to(`chat:${chatId}`).emit("newMessage", populatedMessage);
+  chat.members.forEach((memberId) => {
+    io.to(`user:${memberId}`).emit("newMessage", populatedMessage);
+  });
+
+  return populatedMessage || message;
 };
 
 export const getMessagesService = async (chatId, userId, query) => {
@@ -43,7 +53,7 @@ export const getMessagesService = async (chatId, userId, query) => {
 
   const messages = await messageModel
     .find({ chatId })
-    .populate("userId", "userName")
+    .populate("userId", "userName avatar")
     .sort({ createdAt: -1 })
     .skip((page - 1) * limit)
     .limit(limit);
@@ -94,6 +104,8 @@ export const markAllMessagesAsReadService = async (chatId, userId) => {
     { $set: { isRead: true } }
   );
 
+  io.to(`chat:${chatId}`).emit("messagesRead", { chatId, readBy: userId });
+
   return true;
 };
 
@@ -112,6 +124,8 @@ export const editMessageService = async (messageId, userId, content) => {
 
   await message.save();
 
+  io.to(`chat:${message.chatId}`).emit("messageUpdated", message);
+
   return message;
 };
 
@@ -129,6 +143,8 @@ export const recallMessageService = async (messageId, userId) => {
   message.isRecalled = true;
 
   await message.save();
+
+  io.to(`chat:${message.chatId}`).emit("messageRecalled", message);
 
   return message;
 };

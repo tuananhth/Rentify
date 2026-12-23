@@ -37,7 +37,7 @@ export const getMyChatsService = async (userId) => {
   const chats = await chatModel.find({
     members: userId,
   })
-    .populate("members", "userName email")
+    .populate("members", "userName email avatar")
     .populate("roomId")
     .populate("lastMessage")
     .sort({
@@ -57,7 +57,7 @@ export const getChatDetailService = async (userId, chatId) => {
     _id: chatId,
     members: userId,
   })
-    .populate("members", "userName email")
+    .populate("members", "userName email avatar")
     .populate("roomId")
     .populate("lastMessage");
 

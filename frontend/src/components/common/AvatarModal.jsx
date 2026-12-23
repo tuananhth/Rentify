@@ -3,7 +3,7 @@ import { useInfo } from "../../hooks/useInfo";
 import { useToast } from "../../hooks/useToast";
 import { updateProfileApi } from "../../apis/userApi";
 
-const AvatarModal = ({ isOpen, onClose }) => {
+const AvatarModalContent = ({ onClose }) => {
   const { info, setInfo } = useInfo();
   const { handleShowToast } = useToast();
   const inputRef = useRef(null);
@@ -18,22 +18,12 @@ const AvatarModal = ({ isOpen, onClose }) => {
   const initials = displayName.slice(0, 2).toUpperCase() || "RH";
 
   useEffect(() => {
-    if (!isOpen) {
-      setAvatarFile(null);
-      setAvatarPreview("");
-      setError("");
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
     return () => {
       if (avatarPreview) {
         URL.revokeObjectURL(avatarPreview);
       }
     };
   }, [avatarPreview]);
-
-  if (!isOpen) return null;
 
   const handleAvatarChange = (event) => {
     const file = event.target.files?.[0];
@@ -197,6 +187,11 @@ const AvatarModal = ({ isOpen, onClose }) => {
       </div>
     </div>
   );
+};
+
+const AvatarModal = ({ isOpen, onClose }) => {
+  if (!isOpen) return null;
+  return <AvatarModalContent onClose={onClose} />;
 };
 
 export default AvatarModal;

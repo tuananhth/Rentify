@@ -1,15 +1,20 @@
 import mongoose from "mongoose";
 import notificationModel from "../models/notificationModel.js";
 import ApiError from "../utils/ApiError.js";
+import { io } from "../configs/socket.js";
 
 export const createNotificationService = async (userId, data) => {
-  return await notificationModel.create({
+  const notification = await notificationModel.create({
     userId,
     title: data.title,
     content: data.content,
     type: data.type,
     referenceId: data.referenceId || null,
   });
+
+  io.to(`user:${userId}`).emit("newNotification", notification);
+
+  return notification;
 };
 
 export const getMyNotificationsService = async (userId, page = 1, limit = 10) => {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useInfo } from "../../hooks/useInfo";
 import { useToast } from "../../hooks/useToast";
 import { updateProfileApi } from "../../apis/userApi";
@@ -9,13 +9,11 @@ const Profile = () => {
   const { handleShowToast } = useToast();
   const fileInputRef = useRef(null);
 
-  const [avatarPreview, setAvatarPreview] = useState(info?.avatar || "");
+  const [localAvatarPreview, setLocalAvatarPreview] = useState("");
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
-  useEffect(() => {
-    setAvatarPreview(info?.avatar || "");
-  }, [info]);
+  const avatarPreview = localAvatarPreview || info?.avatar || "";
 
   const initial = info?.userName?.trim()?.charAt(0)?.toUpperCase() || "U";
   const roleName = info?.role === "landlord" ? "Chủ trọ" : "Người dùng";
@@ -25,7 +23,7 @@ const Profile = () => {
     if (!file) return;
 
     const previewUrl = URL.createObjectURL(file);
-    setAvatarPreview(previewUrl);
+    setLocalAvatarPreview(previewUrl);
     setUploadingAvatar(true);
 
     try {
@@ -36,14 +34,14 @@ const Profile = () => {
 
       if (res.success) {
         setInfo(res.data);
-        setAvatarPreview(res.data?.avatar || "");
+        setLocalAvatarPreview("");
         handleShowToast(res.message || "Cập nhật ảnh đại diện thành công!", "success");
       } else {
-        setAvatarPreview(info?.avatar || "");
+        setLocalAvatarPreview("");
         handleShowToast(res.message || "Cập nhật ảnh đại diện thất bại!", "error");
       }
     } catch (error) {
-      setAvatarPreview(info?.avatar || "");
+      setLocalAvatarPreview("");
       handleShowToast(error?.response?.data?.message || error?.message || "Cập nhật ảnh đại diện thất bại!", "error");
     } finally {
       URL.revokeObjectURL(previewUrl);
@@ -53,8 +51,8 @@ const Profile = () => {
   };
 
   return (
-    <main className="min-w-0 flex-1">
-      <div className="mx-auto max-w-4xl">
+    <main className="min-w-0 flex-1 bg-rent-background py-6">
+      <div className="mx-auto w-full max-w-7xl px-4 md:px-6">
         <section className="overflow-hidden rounded-lg border border-gray-200 bg-white">
           <div className="relative h-32 overflow-hidden bg-[#c5d7d9] sm:h-36">
             <div className="absolute -left-20 -top-36 size-[300px] rounded-full bg-[#a3babe]" />

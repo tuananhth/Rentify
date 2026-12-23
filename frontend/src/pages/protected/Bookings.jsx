@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   cancelBookingApi,
   getBookingDetailApi,
@@ -70,7 +70,6 @@ const canCancelBooking = (booking) => {
 
 const Bookings = () => {
   const { handleShowToast } = useToast();
-  const navigate = useNavigate();
 
   const [bookings, setBookings] = useState([]);
   const [pagination, setPagination] = useState({
@@ -202,7 +201,11 @@ const Bookings = () => {
     try {
       const res = await startChatApi(ownerId, roomId);
       if (res?.success && res.data?._id) {
-        navigate(`/chat?chatId=${res.data._id}`);
+        window.dispatchEvent(
+          new CustomEvent("openFloatingChat", {
+            detail: { chatId: res.data._id },
+          })
+        );
       } else {
         handleShowToast(res?.message || "Không thể mở cuộc trò chuyện", "error");
       }
@@ -214,7 +217,8 @@ const Bookings = () => {
   };
 
   return (
-    <main className="min-w-0 flex-1 space-y-4">
+    <main className="min-w-0 flex-1 bg-rent-background py-6">
+      <div className="mx-auto w-full max-w-7xl space-y-4 px-4 md:px-6">
       <div className="rounded border border-gray-200 bg-white p-4 shadow-xs sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
           <div>
@@ -580,6 +584,7 @@ const Bookings = () => {
           </div>
         </div>
       )}
+      </div>
     </main>
   );
 };

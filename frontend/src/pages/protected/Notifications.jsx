@@ -10,6 +10,7 @@ import {
 } from "../../apis/notificationsApi";
 import { useToast } from "../../hooks/useToast";
 import { formatDate } from "../../utils/formatDate";
+import { socket } from "../../utils/socket";
 
 const TYPE_META = {
   booking: {
@@ -20,7 +21,7 @@ const TYPE_META = {
   message: {
     label: "Tin nhắn",
     badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    targetPath: "/chat",
+    targetPath: null,
   },
   room: {
     label: "Phòng trọ",
@@ -91,6 +92,29 @@ const Notifications = () => {
     };
   }, [page, handleShowToast]);
 
+  useEffect(() => {
+    const handleNewNotification = (notification) => {
+      if (!notification?._id) return;
+
+      setNotifications((prev) => {
+        if (prev.some((item) => item._id === notification._id)) return prev;
+        if (page !== 1) return prev;
+        return [notification, ...prev].slice(0, 10);
+      });
+
+      setUnreadCount((prev) => prev + 1);
+      setPagination((prev) => ({
+        ...prev,
+        total: (prev.total || 0) + 1,
+      }));
+    };
+
+    socket.on("newNotification", handleNewNotification);
+    return () => {
+      socket.off("newNotification", handleNewNotification);
+    };
+  }, [page]);
+
   const displayedNotifications = useMemo(() => {
     if (filterMode === "unread") {
       return notifications.filter((item) => !item.isRead);
@@ -118,9 +142,13 @@ const Notifications = () => {
     }
 
     if (shouldNavigate) {
-      const target = TYPE_META[notification.type]?.targetPath;
-      if (target) {
-        navigate(target);
+      if (notification.type === "message") {
+        window.dispatchEvent(new CustomEvent("openFloatingChat"));
+      } else {
+        const target = TYPE_META[notification.type]?.targetPath;
+        if (target) {
+          navigate(target);
+        }
       }
     }
   };
@@ -188,7 +216,8 @@ const Notifications = () => {
   };
 
   return (
-    <main className="min-w-0 flex-1 space-y-4">
+    <main className="min-w-0 flex-1 bg-rent-background py-6">
+      <div className="mx-auto w-full max-w-7xl space-y-4 px-4 md:px-6">
       <div className="rounded border border-gray-200 bg-white p-4 shadow-xs sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
           <div>
@@ -418,6 +447,7 @@ const Notifications = () => {
           </div>
         </div>
       )}
+      </div>
     </main>
   );
 };

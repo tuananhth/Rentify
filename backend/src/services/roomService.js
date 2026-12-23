@@ -1,19 +1,53 @@
 
+import mongoose from "mongoose";
 import redis from "../configs/redis.js";
 import categoryModel from "../models/categoryModel.js";
 import roomModel from "../models/roomModel.js";
 import ApiError from "../utils/ApiError.js";
 
-const getRoomService = async (query = {}) => {
+const SORT_MAP = {
+  newest: { createdAt: -1 },
+  "price-asc": { price: 1 },
+  "price-desc": { price: -1 },
+  "area-desc": { area: -1 },
+};
 
+const getRoomService = async (query = {}) => {
   try {
-    const { categoryId, address, search } = query;
+    const {
+      categoryId,
+      address,
+      search,
+      minPrice,
+      maxPrice,
+      minArea,
+      maxArea,
+      sort = "newest",
+    } = query;
 
     const filter = { status: "available" };
 
     if (categoryId) filter.categoryId = categoryId;
     if (address) filter.address = new RegExp(address, "i");
-    if (search) filter.title = new RegExp(search, "i");
+    if (search) {
+      const searchRegex = new RegExp(search, "i");
+      filter.$or = [{ title: searchRegex }, { address: searchRegex }];
+    }
+
+    if (minPrice !== undefined && minPrice !== "") {
+      filter.price = { ...filter.price, $gte: Number(minPrice) };
+    }
+    if (maxPrice !== undefined && maxPrice !== "") {
+      filter.price = { ...filter.price, $lte: Number(maxPrice) };
+    }
+    if (minArea !== undefined && minArea !== "") {
+      filter.area = { ...filter.area, $gte: Number(minArea) };
+    }
+    if (maxArea !== undefined && maxArea !== "") {
+      filter.area = { ...filter.area, $lte: Number(maxArea) };
+    }
+
+    const sortOption = SORT_MAP[sort] || SORT_MAP.newest;
 
     const cacheKey = `rooms:${JSON.stringify(query)}`;
     const cachedRooms = await redis.get(cacheKey);
@@ -22,10 +56,11 @@ const getRoomService = async (query = {}) => {
       return JSON.parse(cachedRooms);
     }
 
-    const rooms = await roomModel.find(filter)
+    const rooms = await roomModel
+      .find(filter)
       .populate("categoryId", "name")
-      .populate("ownerId", "userName")
-      .sort({ createdAt: -1 })
+      .populate("ownerId", "userName avatar phone")
+      .sort(sortOption)
       .lean();
 
     await redis.set(cacheKey, JSON.stringify(rooms), "EX", 3600);
@@ -33,6 +68,44 @@ const getRoomService = async (query = {}) => {
     return rooms;
   } catch (error) {
     throw new ApiError(500, error.message || "Không thể lấy danh sách phòng trọ");
+  }
+};
+
+const getMyRoomsService = async (ownerId) => {
+  try {
+    const rooms = await roomModel
+      .find({ ownerId })
+      .populate("categoryId", "name")
+      .populate("ownerId", "userName avatar phone")
+      .sort({ createdAt: -1 })
+      .lean();
+
+    return rooms;
+  } catch (error) {
+    throw new ApiError(500, error.message || "Không thể lấy danh sách phòng của bạn");
+  }
+};
+
+const getRoomByIdService = async (id) => {
+  try {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      throw new ApiError(400, "ID phòng trọ không hợp lệ");
+    }
+
+    const room = await roomModel
+      .findById(id)
+      .populate("categoryId", "name")
+      .populate("ownerId", "userName avatar phone email")
+      .lean();
+
+    if (!room) {
+      throw new ApiError(404, "Phòng trọ không tồn tại");
+    }
+
+    return room;
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new ApiError(500, error.message || "Không thể lấy chi tiết phòng trọ");
   }
 };
 
@@ -127,6 +200,8 @@ const deleteRoomService = async (id, ownerId) => {
 
 export {
   getRoomService,
+  getMyRoomsService,
+  getRoomByIdService,
   createRoomService,
   updateRoomService,
   deleteRoomService,

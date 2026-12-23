@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import Loading from "../../common/Loading";
+import FloatingChatButton from "../../common/FloatingChatButton";
 import { useRouteLoading } from "../../../hooks/useLoading";
 
 const ProtectedLayout = () => {
@@ -27,6 +28,7 @@ const ProtectedLayout = () => {
           </Suspense>
         </main>
       </div>
+      <FloatingChatButton />
     </div>
   );
 };

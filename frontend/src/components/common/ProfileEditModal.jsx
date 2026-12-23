@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useInfo } from "../../hooks/useInfo";
 import { useToast } from "../../hooks/useToast";
 import { updateProfileApi } from "../../apis/userApi";
 import { updateProfileValidation } from "../../validations/profileValidation";
 
-const ProfileEditModal = ({ isOpen, onClose }) => {
+const ProfileEditModalContent = ({ onClose }) => {
   const { info, setInfo } = useInfo();
   const { handleShowToast } = useToast();
 
@@ -12,16 +12,6 @@ const ProfileEditModal = ({ isOpen, onClose }) => {
   const [phone, setPhone] = useState(info?.phone || "");
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
-
-  useEffect(() => {
-    if (isOpen) {
-      setUserName(info?.userName || "");
-      setPhone(info?.phone || "");
-      setErrors({});
-    }
-  }, [isOpen, info]);
-
-  if (!isOpen) return null;
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -109,6 +99,11 @@ const ProfileEditModal = ({ isOpen, onClose }) => {
       </div>
     </div>
   );
+};
+
+const ProfileEditModal = ({ isOpen, onClose }) => {
+  if (!isOpen) return null;
+  return <ProfileEditModalContent onClose={onClose} />;
 };
 
 export default ProfileEditModal;
