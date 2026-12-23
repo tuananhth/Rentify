@@ -5,6 +5,7 @@ import path from 'path';
 import connect from './configs/mongodb.js';
 import APIs_V1 from './routes/v1/index.js';
 import errorHandlingMiddleware from './middlewares/errorHandlingMiddleware.js';
+import './workers/reminderJobWorker.js';
 
 import http from "http";
 import { setupSocket } from './configs/socket.js';

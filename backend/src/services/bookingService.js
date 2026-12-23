@@ -2,6 +2,8 @@ import mongoose from "mongoose";
 import bookingModel from "../models/bookingModel.js";
 import roomModel from "../models/roomModel.js";
 import ApiError from "../utils/ApiError.js";
+import reminderJobQueue from "../queues/reminderJobQueue.js";
+import formattedDate from "../utils/formattedDate.js";
 
 export const createBookingService = async (renterId, data) => {
   const { roomId, bookingDate, bookingTime, note } = data;
@@ -31,6 +33,10 @@ export const createBookingService = async (renterId, data) => {
   const date = new Date(bookingDate);
   const [hours, minutes] = bookingTime.split(":").map(Number);
   date.setHours(hours, minutes, 0, 0);
+
+  if (date <= new Date()) {
+    throw new ApiError(400, "Thời gian đặt lịch phải ở tương lai");
+  }
 
   const existingBooking = await bookingModel.findOne({
     renterId,
@@ -151,6 +157,12 @@ export const cancelBookingService = async (renterId, bookingId) => {
   booking.status = "cancelled";
   await booking.save();
 
+  const job = await reminderJobQueue.getJob(`booking-${booking._id}`);
+
+  if (job) {
+    await job.remove();
+  }
+
   return booking;
 };
 
@@ -212,10 +224,13 @@ export const confirmBookingService = async (ownerId, bookingId) => {
     throw new ApiError(400, "ID đặt lịch không hợp lệ");
   }
 
-  const booking = await bookingModel.findOne({
-    _id: bookingId,
-    ownerId,
-  });
+  const booking = await bookingModel
+    .findOne({
+      _id: bookingId,
+      ownerId,
+    })
+    .populate("renterId", "email")
+    .populate("roomId", "title address");
 
   if (!booking) throw new ApiError(404, "Không tìm thấy yêu cầu đặt lịch");
 
@@ -223,8 +238,41 @@ export const confirmBookingService = async (ownerId, bookingId) => {
     throw new ApiError(400, "Chỉ có thể xác nhận yêu cầu đang chờ xử lý");
   }
 
+  const date = new Date(booking.bookingDate);
+  const [hours, minutes] = booking.bookingTime.split(":").map(Number);
+  date.setHours(hours, minutes, 0, 0);
+
+  if (date <= new Date()) {
+    throw new ApiError(400, "Thời gian lịch hẹn đã qua");
+  }
+
   booking.status = "confirmed";
   await booking.save();
+
+  const reminderTime = date.getTime() - 60 * 60 * 1000;
+  const delay = reminderTime - Date.now();
+
+  if (delay > 0) {
+    await reminderJobQueue.add(
+      "remind-booking",
+      {
+        title: booking.roomId.title,
+        email: booking.renterId.email,
+        address: booking.roomId.address,
+        time: formattedDate(date),
+      },
+      {
+        jobId: `booking-${booking._id}`,
+        delay,
+        attempts: 3,
+        backoff: {
+          type: "exponential",
+          delay: 5000,
+        },
+        removeOnComplete: true,
+      }
+    );
+  }
 
   return booking;
 };
@@ -278,6 +326,12 @@ export const completeBookingService = async (ownerId, bookingId) => {
 
   booking.status = "completed";
   await booking.save();
+
+  const job = await reminderJobQueue.getJob(`booking-${booking._id}`);
+
+  if (job) {
+    await job.remove();
+  }
 
   return booking;
 };
