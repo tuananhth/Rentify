@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import bookingModel from "../models/bookingModel.js";
 import roomModel from "../models/roomModel.js";
 import ApiError from "../utils/ApiError.js";
-import reminderJobQueue from "../queues/reminderJobQueue.js";
+import reminderJob from "../jobs/reminderJob.js";
 import formattedDate from "../utils/formattedDate.js";
 
 export const createBookingService = async (renterId, data) => {
@@ -157,11 +157,7 @@ export const cancelBookingService = async (renterId, bookingId) => {
   booking.status = "cancelled";
   await booking.save();
 
-  const job = await reminderJobQueue.getJob(`booking-${booking._id}`);
-
-  if (job) {
-    await job.remove();
-  }
+  await reminderJob({ id: booking._id }, "remove");
 
   return booking;
 };
@@ -250,29 +246,15 @@ export const confirmBookingService = async (ownerId, bookingId) => {
   await booking.save();
 
   const reminderTime = date.getTime() - 60 * 60 * 1000;
-  const delay = reminderTime - Date.now();
 
-  if (delay > 0) {
-    await reminderJobQueue.add(
-      "remind-booking",
-      {
-        title: booking.roomId.title,
-        email: booking.renterId.email,
-        address: booking.roomId.address,
-        time: formattedDate(date),
-      },
-      {
-        jobId: `booking-${booking._id}`,
-        delay,
-        attempts: 3,
-        backoff: {
-          type: "exponential",
-          delay: 5000,
-        },
-        removeOnComplete: true,
-      }
-    );
-  }
+  await reminderJob({
+    id: booking._id,
+    title: booking.roomId.title,
+    email: booking.renterId.email,
+    address: booking.roomId.address,
+    time: formattedDate(date),
+    remindAt: reminderTime,
+  });
 
   return booking;
 };
@@ -327,11 +309,7 @@ export const completeBookingService = async (ownerId, bookingId) => {
   booking.status = "completed";
   await booking.save();
 
-  const job = await reminderJobQueue.getJob(`booking-${booking._id}`);
-
-  if (job) {
-    await job.remove();
-  }
+  await reminderJob({ id: booking._id }, "remove");
 
   return booking;
 };
