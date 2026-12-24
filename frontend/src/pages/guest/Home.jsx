@@ -1,8 +1,4 @@
 import { Link } from "react-router-dom";
-import FAQ from "./home/FAQ";
-import Benefits from "./home/Benefits";
-import PlatformOverview from "./home/PlatformOverview";
-import HowItWorks from "./home/HowItWorks";
 
 const Home = () => {
   return (
@@ -48,10 +44,7 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <Benefits />
-      <PlatformOverview />
-      <HowItWorks />
-      <FAQ />
+
       <section className="bg-rent-surface pt-0 pb-6 sm:pt-0 sm:pb-8">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div className="relative overflow-hidden rounded-md bg-gradient-to-r from-sky-950 to-blue-900 px-6 py-10 text-center text-white sm:px-10 sm:py-12">
