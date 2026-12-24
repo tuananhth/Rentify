@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { useInfo } from '../../../hooks/useInfo';
-import CreateRoomModal from '../../common/CreateRoomModal';
+import { useInfo } from '../../hooks/useInfo';
+import CreateRoomModal from '../../components/ModalRoom';
 
 const Navbar = () => {
   const { info } = useInfo();

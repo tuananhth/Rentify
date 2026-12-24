@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createRoomApi } from "../../apis/roomApi";
-import { getCategoriesApi } from "../../apis/categoryApi";
-import { useToast } from "../../hooks/useToast";
-import { createRoomValidation } from "../../validations/roomValidation";
+import { createRoomApi } from "../apis/roomApi";
+import { getCategoriesApi } from "../apis/categoryApi";
+import { useToast } from "../hooks/useToast";
+import { createRoomValidation } from "../validations/roomValidation";
 
 const COMMON_UTILITIES = [
   "Wifi",

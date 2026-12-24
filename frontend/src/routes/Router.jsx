@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
-import GuestLayout from "../components/layouts/guest/GuestLayout";
-import ProtectedLayout from "../components/layouts/protected/ProtectedLayout";
-import PrivateLayout from "../components/layouts/private/PrivateLayout";
+import GuestLayout from "../layouts/guest/GuestLayout";
+import ProtectedLayout from "../layouts/protected/ProtectedLayout";
+import PrivateLayout from "../layouts/private/PrivateLayout";
 import GuestRouter from "./GuestRouter";
 import ProtectedRouter from "./ProtectedRouter";
 import PrivateRouter from "./PrivateRouter";

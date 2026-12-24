@@ -1,6 +1,5 @@
 import { createContext, useEffect, useState } from "react";
 import { authUserApi } from "../apis/authApi";
-import SplashLoading from "../components/common/SplashLoading";
 import Cookies from "js-cookie";
 import { socket } from "../utils/socket";
 
@@ -67,7 +66,7 @@ const InfoProvider = ({ children }) => {
   }, [info?._id]);
 
   if (loading) {
-    return <SplashLoading />;
+    return <div>Loading...</div>;
   }
 
   return (

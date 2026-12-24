@@ -13,7 +13,6 @@ import {
 } from "../../../apis/favoriteApi";
 import { createBookingApi } from "../../../apis/bookingApi";
 import { createReportApi } from "../../../apis/reportApi";
-import { startChatApi } from "../../../apis/chatApi";
 import { useInfo } from "../../../hooks/useInfo";
 import { useToast } from "../../../hooks/useToast";
 import { formatDate } from "../../../utils/formatDate";
@@ -149,31 +148,6 @@ const RoomDetail = () => {
       handleShowToast(err?.message || "Không thể cập nhật yêu thích", "error");
     } finally {
       setTogglingFav(false);
-    }
-  };
-
-  const handleStartChat = async () => {
-    if (!isLoggedIn) return requireLogin();
-    const ownerId = room?.ownerId?._id || room?.ownerId;
-    if (!ownerId) return;
-    if (ownerId === info?._id) {
-      handleShowToast("Đây là phòng trọ do bạn đăng tải", "info");
-      return;
-    }
-
-    try {
-      const res = await startChatApi(ownerId, room._id);
-      if (res?.success) {
-        window.dispatchEvent(
-          new CustomEvent("openFloatingChat", {
-            detail: { chatId: res.data?._id },
-          })
-        );
-      } else {
-        handleShowToast(res?.message || "Không thể tạo cuộc trò chuyện", "error");
-      }
-    } catch (err) {
-      handleShowToast(err?.message || "Không thể tạo cuộc trò chuyện", "error");
     }
   };
 
@@ -493,14 +467,6 @@ const RoomDetail = () => {
                         {room.status === "available"
                           ? "Đặt lịch xem phòng"
                           : "Phòng hiện không trống"}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={handleStartChat}
-                        className="cursor-pointer rounded-md border border-rent-primary bg-rent-surface px-4 py-2 text-sm font-semibold text-rent-primary transition hover:bg-rent-secondary/50"
-                      >
-                        Chat ngay
                       </button>
                     </>
                   )}

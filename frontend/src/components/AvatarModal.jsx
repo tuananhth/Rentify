@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { useInfo } from "../../hooks/useInfo";
-import { useToast } from "../../hooks/useToast";
-import { updateProfileApi } from "../../apis/userApi";
+import { useInfo } from "../hooks/useInfo";
+import { useToast } from "../hooks/useToast";
+import { updateProfileApi } from "../apis/userApi";
 
 const AvatarModalContent = ({ onClose }) => {
   const { info, setInfo } = useInfo();

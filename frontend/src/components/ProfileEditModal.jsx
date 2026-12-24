@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useInfo } from "../../hooks/useInfo";
-import { useToast } from "../../hooks/useToast";
-import { updateProfileApi } from "../../apis/userApi";
-import { updateProfileValidation } from "../../validations/profileValidation";
+import { useInfo } from "../hooks/useInfo";
+import { useToast } from "../hooks/useToast";
+import { updateProfileApi } from "../apis/userApi";
+import { updateProfileValidation } from "../validations/profileValidation";
 
 const ProfileEditModalContent = ({ onClose }) => {
   const { info, setInfo } = useInfo();

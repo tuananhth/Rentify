@@ -4,7 +4,7 @@ import { useToast } from "../../../hooks/useToast";
 import { useFormik } from "formik";
 import { registerApi } from "../../../apis/authApi";
 import { registerValidation } from "../../../validations/authValidation";
-import MainContainer from "../../../components/layouts/guest/MainContainer";
+import MainContainer from "../../../layouts/guest/MainContainer";
 
 const Register = () => {
   const [isLoading, setIsLoading] = useState(false);

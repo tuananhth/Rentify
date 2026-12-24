@@ -6,7 +6,7 @@ import Cookies from "js-cookie";
 import { useInfo } from "../../../hooks/useInfo";
 import { loginApi, oAuthGoogleApi } from "../../../apis/authApi";
 import { loginValidation } from "../../../validations/authValidation";
-import MainContainer from "../../../components/layouts/guest/MainContainer";
+import MainContainer from "../../../layouts/guest/MainContainer";
 import { GoogleLogin } from "@react-oauth/google";
 
 const Login = () => {

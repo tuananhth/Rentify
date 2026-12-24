@@ -1,28 +1,28 @@
-import { createContext, useEffect, useState } from "react";
-import SplashLoading from "../components/common/SplashLoading";
+import { createContext, useState } from "react";
 
 const LoadingContext = createContext();
 
-const LoadingProvider = ({ children, initialDelay = 1000 }) => {
-  const [isInitialLoading, setIsInitialLoading] = useState(true);
+const LoadingProvider = ({ children }) => {
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsInitialLoading(false);
-    }, initialDelay);
+  const [loading, setLoading] = useState(false);
 
-    return () => clearTimeout(timer);
-  }, [initialDelay]);
-
-  if (isInitialLoading) {
-    return <SplashLoading />;
-  }
 
   return (
-    <LoadingContext.Provider value={{ isInitialLoading, setIsInitialLoading }}>
-      {children}
+    <LoadingContext.Provider value={{ loading, setLoading }}>
+      {
+        loading ? (
+          <div className="h-screen w-screen flex items-center justify-center">
+            <span className="loading loading-spinner loading-xl"></span>
+          </div>
+        ) : (
+          children
+        )
+      }
     </LoadingContext.Provider>
   );
 };
 
-export { LoadingContext, LoadingProvider };
+export {
+  LoadingContext,
+  LoadingProvider
+}

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useInfo } from "../../../hooks/useInfo";
+import { useInfo } from "../../hooks/useInfo";
 
 const Header = () => {
   const { info } = useInfo();
