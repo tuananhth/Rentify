@@ -38,7 +38,7 @@ const usersMigration = {
 
   role: {
     type: String,
-    enum: ["user", "landlord", "admin"],
+    enum: ["user", "host", "admin"],
     default: "user",
   },
 

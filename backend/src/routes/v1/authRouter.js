@@ -2,6 +2,9 @@ import express from "express";
 import {
   loginValidation,
   registerValidation,
+  forgotPasswordValidation,
+  resetPasswordValidation,
+  changePasswordValidation,
 } from "../../validations/authValidation.js";
 import {
   authUserController,
@@ -39,16 +42,16 @@ authRouter.route("/me")
   .get(authMiddleware, authUserController);
 
 authRouter.route("/forgot-password")
-  .post(guestMiddleware, forgotPasswordController);
+  .post(guestMiddleware, forgotPasswordValidation, forgotPasswordController);
 
 authRouter.route("/forgot-password/:token")
   .post(guestMiddleware, verificationForgotPasswordController);
 
 authRouter.route("/change-password")
-  .patch(authMiddleware, changePasswordController);
+  .patch(authMiddleware, changePasswordValidation, changePasswordController);
 
 authRouter.route("/reset-password")
-  .patch(guestMiddleware, resetPasswordController);
+  .patch(guestMiddleware, resetPasswordValidation, resetPasswordController);
 
 export default authRouter;
 //

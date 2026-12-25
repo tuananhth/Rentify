@@ -6,8 +6,8 @@ import Cookies from "js-cookie";
 import { useInfo } from "../../../hooks/useInfo";
 import { loginApi, oAuthGoogleApi } from "../../../apis/authApi";
 import { loginValidation } from "../../../validations/authValidation";
-import MainContainer from "../../../layouts/guest/MainContainer";
 import { GoogleLogin } from "@react-oauth/google";
+import { Eye, EyeOff } from "lucide-react";
 
 const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -33,11 +33,14 @@ const Login = () => {
           const data = res.data;
           Cookies.set("accessToken", data.accessToken);
           Cookies.set("refreshToken", data.refreshToken);
-          Cookies.set("user", JSON.stringify({
-            name: data.user.userName,
-            email: data.user.email,
-            avatar: data.user.avatar,
-          }));
+          Cookies.set(
+            "user",
+            JSON.stringify({
+              name: data.user.userName,
+              email: data.user.email,
+              avatar: data.user.avatar,
+            })
+          );
 
           setInfo(data.user);
           if (data.user.role === "admin") {
@@ -52,7 +55,7 @@ const Login = () => {
         }
       } catch (error) {
         console.error(error);
-        handleShowToast(error.message,"error");
+        handleShowToast(error.message, "error");
       } finally {
         setIsLoading(false);
       }
@@ -69,11 +72,14 @@ const Login = () => {
         const data = res.data;
         Cookies.set("accessToken", data.accessToken);
         Cookies.set("refreshToken", data.refreshToken);
-        Cookies.set("user", JSON.stringify({
-          name: data.user.userName,
-          email: data.user.email,
-          avatar: data.user.avatar,
-        }));
+        Cookies.set(
+          "user",
+          JSON.stringify({
+            name: data.user.userName,
+            email: data.user.email,
+            avatar: data.user.avatar,
+          })
+        );
 
         setInfo(data.user);
         if (data.user.role === "admin") {
@@ -95,143 +101,135 @@ const Login = () => {
   };
 
   return (
-    <MainContainer>
-      <div className="flex items-center justify-center bg-rent-surface px-4 py-16">
-        <form onSubmit={formik.handleSubmit}
-          className="w-full max-w-md">
-          <div className="mb-6 text-center">
-            <h1 className="text-2xl font-bold text-rent-text">
-              Đăng Nhập
+    <main className="relative overflow-hidden bg-zinc-50/50 py-14 sm:py-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,82,204,0.12)_0%,rgba(255,255,255,0)_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 bottom-0 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.1)_0%,rgba(255,255,255,0)_70%)]"
+      />
+
+      <div className="relative mx-auto flex max-w-7xl justify-center px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-md rounded-3xl border border-zinc-200/80 bg-white p-7 shadow-[0_18px_50px_rgba(0,0,0,0.05)] sm:p-9">
+          <div className="mb-7 text-center">
+            <h1 className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl">
+              Đăng nhập
             </h1>
-            <p className="mt-2 text-sm text-rent-text-secondary">
-              Đăng nhập để tiếp tục sử dụng hệ thống
+            <p className="mt-2 text-sm text-zinc-500">
+              Đăng nhập để tiếp tục thao tác
             </p>
           </div>
 
-          {isGoogleLoading ? (
-            <button
-              type="button"
-              disabled
-              className="w-full rounded-md bg-gray-100 py-2.5 text-sm font-medium text-gray-500 cursor-not-allowed"
-            >
-              Đang tiếp tục với Google...
-            </button>
-          ) : (
-            <GoogleLogin
-              onSuccess={handleSuccess}
-              onError={() => console.log("Login Failed")}
-            />
-          )}
+          <div className="flex justify-center">
+            {isGoogleLoading ? (
+              <button
+                type="button"
+                disabled
+                className="w-full cursor-not-allowed rounded-full border border-zinc-200 bg-zinc-50 py-2.5 text-sm font-medium text-zinc-500"
+              >
+                Đang tiếp tục với Google...
+              </button>
+            ) : (
+              <GoogleLogin
+                onSuccess={handleSuccess}
+                onError={() => console.log("Login Failed")}
+                shape="pill"
+                width="360"
+              />
+            )}
+          </div>
 
           <div className="my-6 flex items-center gap-3">
-            <div className="h-px flex-1 bg-gray-300"></div>
-            <span className="text-sm text-rent-text-secondary">
-              Hoặc
-            </span>
-            <div className="h-px flex-1 bg-gray-300"></div>
+            <div className="h-px flex-1 bg-zinc-200" />
+            <span className="text-xs font-medium text-zinc-400">Hoặc bằng email</span>
+            <div className="h-px flex-1 bg-zinc-200" />
           </div>
 
-          <div className="mt-5">
-            <label htmlFor="email" className="mb-2 block text-sm font-medium text-rent-text">Email</label>
-            <input
-              id="email" type="email" name="email" placeholder="mail@site.com"
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.email}
-              className="login-input w-full bg-transparent px-3 py-2.5 text-sm text-rent-text"
-            />
-
-            {formik.errors.email && formik.touched.email && (
-              <p className="mt-1 text-xs text-rent-error">
-                {formik.errors.email}
-              </p>
-            )}
-          </div>
-
-          <div className="mt-5">
-            <div className="mb-2 flex items-center justify-between">
-              <label htmlFor="password" className="text-sm font-medium text-rent-text">Mật khẩu</label>
-              <Link to="/forgot-password"
-                className="text-xs text-rent-primary hover:underline">
-                Quên mật khẩu?
-              </Link>
-            </div>
-
-            <div className="relative">
+          <form onSubmit={formik.handleSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="email" className="mb-1.5 block text-xs font-semibold text-zinc-700">
+                Email
+              </label>
               <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                name="password"
-                placeholder="Nhập mật khẩu"
+                id="email"
+                type="email"
+                name="email"
+                placeholder="mail@site.com"
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                value={formik.values.password}
-                className="login-input w-full bg-transparent px-3 py-2.5 pr-11 text-sm text-rent-text"
+                value={formik.values.email}
+                className="h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50/70 px-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-rent-primary focus:bg-white focus:ring-2 focus:ring-rent-primary/15"
               />
-
-              <button type="button" onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-rent-text-secondary transition hover:text-rent-text"
-                aria-label={showPassword ? "Ẩn mật khẩu" : "Hiển thị mật khẩu"}>
-                {showPassword ? (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={1.8}
-                    stroke="currentColor"
-                    className="size-5">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M3.98 8.22C2.76 9.6 2 11 2 12s.76 2.4 1.98 3.78C5.84 17.87 8.67 20 12 20c1.61 0 3.13-.54 4.48-1.38M9.88 9.88a3 3 0 0 0 4.24 4.24M6.61 6.61C8.16 5.59 10 5 12 5c3.33 0 6.16 2.13 8.02 4.22C21.24 10.6 22 12 22 12c0 .69-.35 1.55-.98 2.45M3 3l18 18"
-                    />
-                  </svg>
-                ) : (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={1.8}
-                    stroke="currentColor"
-                    className="size-5">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M2.04 12.32a1 1 0 0 1 0-.64C3.42 8.2 7.23 5 12 5s8.58 3.2 9.96 6.68a1 1 0 0 1 0 .64C20.58 15.8 16.77 19 12 19s-8.58-3.2-9.96-6.68Z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
-                    />
-                  </svg>
-                )}
-              </button>
+              {formik.errors.email && formik.touched.email && (
+                <p className="mt-1.5 text-xs font-medium text-rent-error">
+                  {formik.errors.email}
+                </p>
+              )}
             </div>
 
-            {formik.errors.password && formik.touched.password && (
-              <p className="mt-1 text-xs text-rent-error">
-                {formik.errors.password}
-              </p>
-            )}
-          </div>
+            <div>
+              <div className="mb-1.5 flex items-center justify-between">
+                <label htmlFor="password" className="text-xs font-semibold text-zinc-700">
+                  Mật khẩu
+                </label>
+                <Link
+                  to="/forgot-password"
+                  className="text-xs font-semibold text-rent-primary transition hover:underline"
+                >
+                  Quên mật khẩu?
+                </Link>
+              </div>
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  placeholder="Nhập mật khẩu"
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.password}
+                  className="h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50/70 pl-3.5 pr-11 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-rent-primary focus:bg-white focus:ring-2 focus:ring-rent-primary/15"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 cursor-pointer"
+                  aria-label={showPassword ? "Ẩn mật khẩu" : "Hiển thị mật khẩu"}
+                >
+                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                </button>
+              </div>
+              {formik.errors.password && formik.touched.password && (
+                <p className="mt-1.5 text-xs font-medium text-rent-error">
+                  {formik.errors.password}
+                </p>
+              )}
+            </div>
 
-          <button type="submit" disabled={isLoading}
-            className="mt-6 w-full rounded-md bg-rent-primary py-2.5 text-sm font-semibold text-white transition hover:bg-rent-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
-            {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
-          </button>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="mt-2 h-11 w-full rounded-full bg-rent-primary text-sm font-semibold text-white shadow-xs transition hover:bg-rent-primary-hover disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+            >
+              {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
+            </button>
+          </form>
 
-          <div className="mt-6 text-center text-sm text-rent-text-secondary">
-            Bạn chưa có tài khoản?
-            <Link to="/register"
-              className="ml-1 font-semibold text-rent-primary hover:underline">
+          <p className="mt-6 text-center text-sm text-zinc-500">
+            Bạn chưa có tài khoản?{" "}
+            <Link
+              to="/register"
+              className="font-semibold text-rent-primary transition hover:underline"
+            >
               Đăng ký ngay
             </Link>
-          </div>
-        </form>
+          </p>
+        </div>
       </div>
-    </MainContainer>
+    </main>
   );
 };
 
-export default Login
+export default Login;

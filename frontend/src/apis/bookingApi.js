@@ -30,32 +30,32 @@ const cancelBookingApi = (id) => {
   return instance.patch(URL_API);
 };
 
-const getLandlordBookingsApi = () => {
-  const URL_API = "bookings/landlord/me";
+const getHostBookingsApi = () => {
+  const URL_API = "bookings/host/me";
 
   return instance.get(URL_API);
 };
 
-const getLandlordBookingDetailApi = (id) => {
-  const URL_API = `bookings/landlord/${id}`;
+const getHostBookingDetailApi = (id) => {
+  const URL_API = `bookings/host/${id}`;
 
   return instance.get(URL_API);
 };
 
 const confirmBookingApi = (id) => {
-  const URL_API = `bookings/landlord/${id}/confirm`;
+  const URL_API = `bookings/host/${id}/confirm`;
 
   return instance.patch(URL_API);
 };
 
 const rejectBookingApi = (id) => {
-  const URL_API = `bookings/landlord/${id}/reject`;
+  const URL_API = `bookings/host/${id}/reject`;
 
   return instance.patch(URL_API);
 };
 
 const completeBookingApi = (id) => {
-  const URL_API = `bookings/landlord/${id}/complete`;
+  const URL_API = `bookings/host/${id}/complete`;
 
   return instance.patch(URL_API);
 };
@@ -65,8 +65,8 @@ export {
   getMyBookingsApi,
   getBookingDetailApi,
   cancelBookingApi,
-  getLandlordBookingsApi,
-  getLandlordBookingDetailApi,
+  getHostBookingsApi,
+  getHostBookingDetailApi,
   confirmBookingApi,
   rejectBookingApi,
   completeBookingApi,

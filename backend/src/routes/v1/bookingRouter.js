@@ -4,15 +4,15 @@ import {
   getMyBookingsController,
   getBookingDetailController,
   cancelBookingController,
-  getLandlordBookingsController,
-  getLandlordBookingDetailController,
+  getHostBookingsController,
+  getHostBookingDetailController,
   confirmBookingController,
   rejectBookingController,
   completeBookingController,
 } from "../../controllers/bookingController.js";
 
 import authMiddleware from "../../middlewares/authMiddleware.js";
-import landlordMiddleware from "../../middlewares/landlordMiddleware.js";
+import hostMiddleware from "../../middlewares/hostMiddleware.js";
 import {
   createBookingValidation,
   getBookingsValidation,
@@ -33,19 +33,19 @@ bookingRouter.route("/:id")
 bookingRouter.route("/:id/cancel")
   .patch(authMiddleware, bookingIdValidation, cancelBookingController);
 
-bookingRouter.route("/landlord/me")
-  .get(authMiddleware, landlordMiddleware, getBookingsValidation, getLandlordBookingsController);
+bookingRouter.route("/host/me")
+  .get(authMiddleware, hostMiddleware, getBookingsValidation, getHostBookingsController);
 
-bookingRouter.route("/landlord/:id")
-  .get(authMiddleware, landlordMiddleware, bookingIdValidation, getLandlordBookingDetailController);
+bookingRouter.route("/host/:id")
+  .get(authMiddleware, hostMiddleware, bookingIdValidation, getHostBookingDetailController);
 
-bookingRouter.route("/landlord/:id/confirm")
-  .patch(authMiddleware, landlordMiddleware, bookingIdValidation, confirmBookingController);
+bookingRouter.route("/host/:id/confirm")
+  .patch(authMiddleware, hostMiddleware, bookingIdValidation, confirmBookingController);
 
-bookingRouter.route("/landlord/:id/reject")
-  .patch(authMiddleware, landlordMiddleware, bookingIdValidation, rejectBookingController);
+bookingRouter.route("/host/:id/reject")
+  .patch(authMiddleware, hostMiddleware, bookingIdValidation, rejectBookingController);
 
-bookingRouter.route("/landlord/:id/complete")
-  .patch(authMiddleware, landlordMiddleware, bookingIdValidation, completeBookingController);
+bookingRouter.route("/host/:id/complete")
+  .patch(authMiddleware, hostMiddleware, bookingIdValidation, completeBookingController);
 
 export default bookingRouter;

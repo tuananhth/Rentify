@@ -162,7 +162,7 @@ export const cancelBookingService = async (renterId, bookingId) => {
   return booking;
 };
 
-export const getLandlordBookingsService = async (ownerId, page = 1, limit = 10, status) => {
+export const getHostBookingsService = async (ownerId, page = 1, limit = 10, status) => {
   const filter = { ownerId };
 
   if (status) {
@@ -199,7 +199,7 @@ export const getLandlordBookingsService = async (ownerId, page = 1, limit = 10, 
   };
 };
 
-export const getLandlordBookingDetailService = async (ownerId, bookingId) => {
+export const getHostBookingDetailService = async (ownerId, bookingId) => {
   if (!mongoose.Types.ObjectId.isValid(bookingId))
     throw new ApiError(400, "ID đặt lịch không hợp lệ");
 

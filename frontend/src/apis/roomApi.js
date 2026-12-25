@@ -19,7 +19,7 @@ const getRoomsApi = (paramsOrCategoryId = "", address = "", search = "") => {
 };
 
 const getMyRoomsApi = () => {
-  const URL_API = "rooms/landlord/me";
+  const URL_API = "rooms/host/me";
   return instance.get(URL_API);
 };
 

@@ -9,19 +9,19 @@ import {
 } from "../../controllers/roomController.js";
 
 import authMiddleware from "../../middlewares/authMiddleware.js";
-import landlordMiddleware from "../../middlewares/landlordMiddleware.js";
+import hostMiddleware from "../../middlewares/hostMiddleware.js";
 import uploadImage from "../../middlewares/uploadImageMiddleware.js";
 import { createRoomValidation, updateRoomValidation } from "../../validations/roomValidation.js";
 
 const roomRouter = express.Router();
 
-roomRouter.get("/landlord/me", authMiddleware, landlordMiddleware, getMyRoomsController);
+roomRouter.get("/host/me", authMiddleware, hostMiddleware, getMyRoomsController);
 
 roomRouter.route("/")
   .get(getRoomController)
   .post(
     authMiddleware,
-    landlordMiddleware,
+    hostMiddleware,
     uploadImage.array("images", 8),
     createRoomValidation,
     createRoomController
@@ -31,11 +31,11 @@ roomRouter.route("/:id")
   .get(getRoomByIdController)
   .put(
     authMiddleware,
-    landlordMiddleware,
+    hostMiddleware,
     uploadImage.array("images", 8),
     updateRoomValidation,
     updateRoomController
   )
-  .delete(authMiddleware, landlordMiddleware, deleteRoomController);
+  .delete(authMiddleware, hostMiddleware, deleteRoomController);
 
 export default roomRouter;

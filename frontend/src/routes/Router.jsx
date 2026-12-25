@@ -8,7 +8,7 @@ import PrivateRouter from "./PrivateRouter";
 import Home from "../pages/guest/Home";
 import Rooms from "../pages/guest/rooms/Rooms";
 import RoomDetail from "../pages/guest/rooms/RoomDetail";
-import About from "../pages/guest/info/About";
+import Pricing from "../pages/guest/info/Pricing";
 import Contact from "../pages/guest/info/Contact";
 import Logout from "../pages/guest/Logout";
 import Forbidden from "../pages/guest/errors/Forbidden";
@@ -16,13 +16,14 @@ import NotFound from "../pages/guest/errors/NotFound";
 import Login from "../pages/guest/auth/Login";
 import Register from "../pages/guest/auth/Register";
 import ForgotPassword from "../pages/guest/auth/ForgotPassword";
+import ResetPassword from "../pages/guest/auth/ResetPassword";
 import Profile from "../pages/protected/Profile";
 import Favorites from "../pages/protected/Favorites";
 import Bookings from "../pages/protected/Bookings";
 import Notifications from "../pages/protected/Notifications";
 import Dashboard from "../pages/protected/Dashboard";
-import MyRooms from "../pages/protected/landlord/MyRooms";
-import LandlordBookings from "../pages/protected/landlord/LandlordBookings";
+import MyRooms from "../pages/protected/host/MyRooms";
+import HostBookings from "../pages/protected/host/HostBookings";
 import DashboardAdmin from "../pages/private/DashboardAdmin";
 import Users from "../pages/private/Users";
 import Categories from "../pages/private/Categories";
@@ -47,8 +48,8 @@ const router = createBrowserRouter([
         element: <RoomDetail />,
       },
       {
-        path: "/about",
-        element: <About />,
+        path: "/pricing",
+        element: <Pricing />,
       },
       {
         path: "/contact",
@@ -72,6 +73,10 @@ const router = createBrowserRouter([
           {
             path: "/forgot-password",
             element: <ForgotPassword />,
+          },
+          {
+            path: "/reset-password/:token",
+            element: <ResetPassword />,
           },
         ],
       },
@@ -104,12 +109,12 @@ const router = createBrowserRouter([
             element: <Notifications />,
           },
           {
-            path: "/landlord/rooms",
+            path: "/host/rooms",
             element: <MyRooms />,
           },
           {
-            path: "/landlord/bookings",
-            element: <LandlordBookings />,
+            path: "/host/bookings",
+            element: <HostBookings />,
           },
         ],
       },

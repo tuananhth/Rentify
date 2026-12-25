@@ -9,7 +9,7 @@ const adminDashBoardService = async () => {
 
   try {
     const totalUsers = await userModel.find({ role: "user", isDelete: null }).countDocuments();
-    const totalLandlords = await userModel.find({ role: "landlord", isDelete: null }).countDocuments();
+    const totalHosts = await userModel.find({ role: "host", isDelete: null }).countDocuments();
     const totalRooms = await roomModel.find({}).countDocuments();
     const availableRooms = await roomModel.find({ status: "available" }).countDocuments();
     const totalReviews = await reviewModel.find({}).countDocuments();
@@ -19,7 +19,7 @@ const adminDashBoardService = async () => {
 
     return {
       'totalUsers': totalUsers,
-      'totalLandlords': totalLandlords,
+      'totalHosts': totalHosts,
       'totalRooms': totalRooms,
       'availableRooms': availableRooms,
       'totalReviews': totalReviews,

@@ -225,37 +225,55 @@ const forgotPasswordService = async (email) => {
 
     const user = await userModel.findOne({ email });
     if (!user) throw new ApiError(404, 'Người dùng không tồn tại');
+    if (user.provider === 'GOOGLE' && !user.password) {
+      throw new ApiError(400, 'Tài khoản này đăng nhập bằng Google, không thể đặt lại mật khẩu!');
+    }
     const isTokenInRedis = await redis.get(`forgot_password:${user._id}`);
-    if (isTokenInRedis) throw new ApiError(400, 'Đã gửi email quên mật khẩu, vui lòng chờ!');
+    if (isTokenInRedis) throw new ApiError(400, 'Đã gửi email quên mật khẩu, vui lòng kiểm tra hộp thư hoặc chờ 5 phút!');
     const payload = {
       userId: user._id,
       email: user.email,
     };
     const token = encodedJWT(payload, "forgot_password");
+    const resetLink = `${env.CORS_ORIGIN}/reset-password/${token}`;
     await redis.set(`forgot_password:${user._id}`, token, "EX", 5 * 60);
     try {
       const info = await mailer.sendMail({
-      from: `"${env.MAIL_FROM_NAME}" <${env.MAIL_USERNAME}>`,
-      to: user.email,
-      subject: "Đặt lại mật khẩu Rentify",
-      text:`
-          Xin chào ${user.userName},
-          Bạn vừa yêu cầu đặt lại mật khẩu tài khoản Rentify.
+        from: `"${env.MAIL_FROM_NAME}" <${env.MAIL_USERNAME}>`,
+        to: user.email,
+        subject: "Đặt lại mật khẩu Rentify",
+        text: `
+Xin chào ${user.userName},
+Bạn vừa yêu cầu đặt lại mật khẩu tài khoản Rentify.
 
-          Vui lòng truy cập liên kết bên dưới để đặt lại mật khẩu:
+Vui lòng truy cập liên kết bên dưới để đặt lại mật khẩu:
 
-          ${env.CORS_ORIGIN}/reset-password/${token}
+${resetLink}
 
-          Lưu ý: liên kết có hiệu lực trong vòng 5 phút.
+Lưu ý: liên kết có hiệu lực trong vòng 5 phút.
 
-          Nếu bạn không thực hiện yêu cầu này, vui lòng bỏ qua email.
+Nếu bạn không thực hiện yêu cầu này, vui lòng bỏ qua email.
 
-          Trân trọng,
-          Rentify
+Trân trọng,
+Rentify
+        `.trim(),
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; color: #18181b; border: 1px solid #e4e4e7; border-radius: 16px;">
+            <h2 style="margin: 0 0 12px; font-size: 20px; color: #09090b;">Đặt lại mật khẩu Rentify</h2>
+            <p style="margin: 0 0 12px; font-size: 14px; line-height: 1.6;">Xin chào <strong>${user.userName}</strong>,</p>
+            <p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6;">Bạn vừa yêu cầu đặt lại mật khẩu cho tài khoản Rentify. Nhấn vào nút bên dưới để tiếp tục:</p>
+            <p style="margin: 0 0 20px;">
+              <a href="${resetLink}" style="display: inline-block; padding: 12px 24px; background-color: #0052cc; color: #ffffff; text-decoration: none; border-radius: 999px; font-weight: 600; font-size: 14px;">Đặt lại mật khẩu</a>
+            </p>
+            <p style="margin: 0 0 8px; font-size: 13px; color: #52525b;">Hoặc sao chép liên kết sau vào trình duyệt:</p>
+            <p style="margin: 0 0 20px; font-size: 13px; word-break: break-all;"><a href="${resetLink}" style="color: #0052cc;">${resetLink}</a></p>
+            <p style="margin: 0 0 8px; font-size: 13px; color: #71717a;">Lưu ý: liên kết có hiệu lực trong vòng <strong>5 phút</strong>.</p>
+            <p style="margin: 0; font-size: 13px; color: #71717a;">Nếu bạn không thực hiện yêu cầu này, vui lòng bỏ qua email.</p>
+          </div>
         `,
       });
 
-      return info;
+      return { messageId: info.messageId };
     } catch (error) {
       // nếu gửi thất bại thì xóa key redis
       // để người dùng gửi lại ngay, không phải chờ 5p
@@ -264,7 +282,8 @@ const forgotPasswordService = async (email) => {
     }
     
   } catch (error) {
-    throw new ApiError(400, error || "Gửi email đặt lại mật khẩu thất bại!");
+    if (error instanceof ApiError) throw error;
+    throw new ApiError(400, error?.message || "Gửi email đặt lại mật khẩu thất bại!");
   }
 }
 
@@ -276,17 +295,24 @@ const verificationForgotPasswordService = async (token = '') => {
     const user = await userModel.findById(decoded.userId);
     if (!user) throw new ApiError(400, 'Người dùng không tồn tại');
     const isTokenInRedis = await redis.get(`forgot_password:${user._id}`);
-    if (!isTokenInRedis) throw new ApiError(400, 'Token không tồn tại hoặc đã hết hạn');
+    if (!isTokenInRedis) throw new ApiError(400, 'Liên kết đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng');
 
     if (isTokenInRedis !== token) {
-      throw new ApiError(400, 'Token không hợp lệ');
+      throw new ApiError(400, 'Liên kết đặt lại mật khẩu không hợp lệ');
     }
     return {
       userId: user._id,
       email: user.email,
     };
   } catch (error) {
-    throw new ApiError(400, error || 'Đã xảy ra lỗi trong quá trình xác thực!');
+    if (error instanceof ApiError) throw error;
+    if (error.name === 'TokenExpiredError') {
+      throw new ApiError(400, 'Liên kết đặt lại mật khẩu đã hết hạn!');
+    }
+    if (error.name === 'JsonWebTokenError') {
+      throw new ApiError(400, 'Liên kết đặt lại mật khẩu không hợp lệ!');
+    }
+    throw new ApiError(400, error?.message || 'Đã xảy ra lỗi trong quá trình xác thực!');
 
   }
 }
@@ -296,7 +322,10 @@ const changePasswordService = async (email = '', oldPassword = '', newPassword =
   try {
     
     const isUser = await userModel.findOne({ email });
-    if (!isUser || !isUser.password) throw new ApiError(400, 'Người dùng không tồn tại');
+    if (!isUser) throw new ApiError(400, 'Người dùng không tồn tại');
+    if (!isUser.password) {
+      throw new ApiError(400, 'Tài khoản đăng nhập bằng Google chưa có mật khẩu');
+    }
     const isPassword = await bcrypt.compare(oldPassword, isUser.password);
 
     if (!isPassword) {
@@ -323,7 +352,8 @@ const changePasswordService = async (email = '', oldPassword = '', newPassword =
 
 
   } catch (error) {
-    throw new ApiError(400, error || 'Đã xảy ra lỗi trong quá trình đổi mật khẩu!');
+    if (error instanceof ApiError) throw error;
+    throw new ApiError(400, error?.message || 'Đã xảy ra lỗi trong quá trình đổi mật khẩu!');
   }
 }
 
@@ -343,7 +373,14 @@ const resetPasswordService = async (token = '', newPassword = '') => {
     const storedToken = await redis.get(`forgot_password:${user._id}`);
 
     if (!storedToken || storedToken !== token) {
-      throw new ApiError(400, 'Token không hợp lệ hoặc đã hết hạn');
+      throw new ApiError(400, 'Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn');
+    }
+
+    if (user.password) {
+      const isSamePassword = await bcrypt.compare(newPassword, user.password);
+      if (isSamePassword) {
+        throw new ApiError(400, 'Mật khẩu mới không được trùng với mật khẩu cũ!');
+      }
     }
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
@@ -362,6 +399,12 @@ const resetPasswordService = async (token = '', newPassword = '') => {
 
   } catch (error) {
     if (error instanceof ApiError) throw error;
+    if (error.name === 'TokenExpiredError') {
+      throw new ApiError(400, 'Liên kết đặt lại mật khẩu đã hết hạn!');
+    }
+    if (error.name === 'JsonWebTokenError') {
+      throw new ApiError(400, 'Liên kết đặt lại mật khẩu không hợp lệ!');
+    }
 
     throw new ApiError(400, 'Đặt lại mật khẩu thất bại!');
   }

@@ -3,8 +3,8 @@ import {
   getMyBookingsService,
   getBookingDetailService,
   cancelBookingService,
-  getLandlordBookingsService,
-  getLandlordBookingDetailService,
+  getHostBookingsService,
+  getHostBookingDetailService,
   confirmBookingService,
   rejectBookingService,
   completeBookingService,
@@ -67,10 +67,10 @@ export const cancelBookingController = async (req, res, next) => {
   }
 };
 
-export const getLandlordBookingsController = async (req, res, next) => {
+export const getHostBookingsController = async (req, res, next) => {
   try {
     const { page, limit, status } = req.query;
-    const result = await getLandlordBookingsService(req.user.id, page, limit, status);
+    const result = await getHostBookingsService(req.user.id, page, limit, status);
 
     res.status(200).json({
       success: true,
@@ -82,9 +82,9 @@ export const getLandlordBookingsController = async (req, res, next) => {
   }
 };
 
-export const getLandlordBookingDetailController = async (req, res, next) => {
+export const getHostBookingDetailController = async (req, res, next) => {
   try {
-    const booking = await getLandlordBookingDetailService(req.user.id, req.params.id);
+    const booking = await getHostBookingDetailService(req.user.id, req.params.id);
 
     res.status(200).json({
       success: true,
